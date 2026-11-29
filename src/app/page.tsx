@@ -22,7 +22,6 @@ import { useCart } from "@/context/cart-context";
 export default function HomePage() {
   const [products, setProducts] = useState<PublicProduct[]>([]);
   const [loading, setLoading] = useState(true);
-  const [flyerModal, setFlyerModal] = useState<"launch" | "menu" | null>(null);
   const { addItem } = useCart();
 
   useEffect(() => {
@@ -75,25 +74,16 @@ export default function HomePage() {
                   href="/shop"
                   className="bg-[#1C3326] hover:bg-[#2A4C39] text-[#FAF7F2] py-3.5 px-8 rounded-full text-xs uppercase tracking-widest font-semibold transition-all shadow-md flex items-center gap-2"
                 >
-                  <span>Explore All 26 Remedies</span>
+                  <span>Explore All 27 Remedies</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
 
-                <button
-                  type="button"
-                  onClick={() => setFlyerModal("launch")}
+                <Link
+                  href="/about"
                   className="border border-[#DFCDB2] hover:border-[#8C6828] bg-white text-[#1C3326] py-3 px-6 rounded-full text-xs uppercase tracking-widest font-medium transition-all shadow-xs flex items-center gap-2"
                 >
-                  <span>View Launch Flyer</span> 🔍
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setFlyerModal("menu")}
-                  className="text-xs text-[#8C6828] hover:underline font-semibold"
-                >
-                  View Price Menu Card &rarr;
-                </button>
+                  <span>Our Story &bull; Anamika</span>
+                </Link>
               </div>
 
               {/* Trust Badges Bar */}
@@ -367,87 +357,69 @@ export default function HomePage() {
 
       {/* 6. OUR STORY & FOUNDER'S JOURNEY */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
-          <div className="lg:col-span-5">
-            <div className="bg-white p-3 rounded-2xl shadow-lg border border-[#DFCDB2]">
-              <div className="relative aspect-[3/4] rounded-xl overflow-hidden cursor-pointer" onClick={() => setFlyerModal("menu")}>
-                <Image src="/images/products/flyer_menu.jpg" alt="AYURRA Price Menu Flyer" fill unoptimized className="object-cover" />
-                <div className="absolute inset-0 bg-black/20 hover:bg-black/10 transition-colors flex items-center justify-center">
-                  <span className="bg-white/95 text-[#1C3326] text-xs font-semibold px-4 py-2 rounded-full shadow-lg">
-                    🔍 Zoom Price Menu Card
-                  </span>
-                </div>
+        <div className="bg-white rounded-3xl p-8 sm:p-12 lg:p-16 border border-[#DFCDB2] shadow-sm">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <div className="lg:col-span-5 relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#FAF7F2] border border-[#DFCDB2] shadow-md">
+              <Image
+                src="/images/products/manjistha-night-cream.jpg"
+                alt="AYURRA Handcrafted Botanical Remedies"
+                fill
+                unoptimized
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex flex-col justify-end p-6">
+                <span className="text-[#F7EBD6] text-xs font-semibold uppercase tracking-widest block mb-1">
+                  Artisanal Heritage
+                </span>
+                <p className="font-serif text-white text-xl font-bold leading-snug">
+                  Small-Batch Purity from Anamika&apos;s Private Studio
+                </p>
               </div>
             </div>
-          </div>
 
-          <div className="lg:col-span-7 space-y-5">
-            <span className="text-xs uppercase font-bold tracking-widest text-[#8C6828]">The Founder's Journey</span>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-[#1C3326] leading-tight">
-              Handcrafted with a Mother's Devotion.
-            </h2>
+            <div className="lg:col-span-7 space-y-6">
+              <div className="inline-flex items-center gap-2 bg-[#FAF5EE] border border-[#DFCDB2] px-3.5 py-1 rounded-full text-xs font-semibold text-[#8C6828] uppercase tracking-wider">
+                <span>🌿</span>
+                <span>The Founder&apos;s Journey</span>
+              </div>
 
-            <div className="text-sm sm:text-base text-gray-700 leading-relaxed font-light space-y-4">
-              <p>
-                <strong>AYURRA by Anamika</strong> was born in a loving family kitchen with an uncompromising promise: <em>"Never put anything on your skin or hair that you wouldn't trust nature to create."</em>
-              </p>
-              <p>
-                Troubled by ubiquitous synthetic parabens, chemical sulfates, and artificial perfumes, Anamika turned to her ancestral Ayurvedic heirloom recipes. She began handcrafting cold-processed soaps, slow-brewed herbal hair elixirs, and winter cold creams using raw botanical extracts and cold-pressed oils.
-              </p>
-              <p>
-                Every jar and soap bar is still hand-poured, personally inspected by Anamika, and dispatched fresh.
-              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-[#1C3326] leading-tight">
+                Handcrafted with a Mother&apos;s Devotion.
+              </h2>
+
+              <div className="text-sm sm:text-base text-gray-700 leading-relaxed font-light space-y-4">
+                <p>
+                  <strong>AYURRA by Anamika</strong> was born in a loving family kitchen with an uncompromising promise: <em>&ldquo;Never put anything on your skin or hair that you wouldn&apos;t trust nature to create.&rdquo;</em>
+                </p>
+                <p>
+                  Troubled by ubiquitous synthetic parabens, chemical sulfates, and artificial perfumes, Anamika turned to her ancestral Ayurvedic heirloom recipes. She began handcrafting cold-processed soaps, slow-brewed herbal hair elixirs, and winter cold creams using raw botanical extracts and cold-pressed oils.
+                </p>
+                <p>
+                  Every jar and soap bar is still hand-poured, personally inspected by Anamika, and dispatched fresh.
+                </p>
+              </div>
+
+              <div className="pt-2 flex flex-wrap gap-4">
+                <Link
+                  href="/about"
+                  className="bg-[#1C3326] hover:bg-[#2A4C39] text-[#FAF7F2] py-3.5 px-8 rounded-full text-xs uppercase tracking-widest font-semibold transition-all shadow-md inline-flex items-center gap-2"
+                >
+                  <span>Read Full Story</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/shop"
+                  className="border border-[#DFCDB2] bg-white hover:border-[#8C6828] text-[#1C3326] py-3.5 px-8 rounded-full text-xs uppercase tracking-widest font-medium transition-all shadow-xs"
+                >
+                  Browse Full Collection
+                </Link>
+              </div>
             </div>
 
-            <div className="pt-4 flex flex-wrap gap-4">
-              <Link href="/about" className="bg-[#1C3326] hover:bg-[#2A4C39] text-[#FAF7F2] py-3 px-6 rounded-full text-xs uppercase tracking-widest font-semibold transition-all">
-                Read Full Story &rarr;
-              </Link>
-              <Link href="/track-order" className="border border-[#DFCDB2] bg-white text-[#1C3326] py-3 px-6 rounded-full text-xs uppercase tracking-widest font-medium transition-all">
-                Track Existing Order
-              </Link>
-            </div>
           </div>
-
         </div>
       </section>
-
-      {/* FLYER LIGHTBOX MODAL */}
-      {flyerModal && (
-        <div
-          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 backdrop-blur-sm"
-          onClick={() => setFlyerModal(null)}
-        >
-          <div
-            className="relative max-w-2xl w-full bg-white rounded-2xl overflow-hidden p-3 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex justify-between items-center pb-2 px-2 border-b border-gray-200">
-              <span className="font-serif font-bold text-sm text-[#1C3326]">
-                {flyerModal === "launch" ? "AYURRA Launch Poster (27 Nov)" : "AYURRA Price Menu Card"}
-              </span>
-              <button
-                type="button"
-                onClick={() => setFlyerModal(null)}
-                className="text-gray-500 hover:text-black p-1 text-sm font-bold"
-              >
-                ✕ Close
-              </button>
-            </div>
-            <div className="relative max-h-[80vh] overflow-y-auto mt-2">
-              <Image
-                src={flyerModal === "launch" ? "/images/products/flyer_launch.jpg" : "/images/products/flyer_menu.jpg"}
-                alt="Flyer Document"
-                width={800}
-                height={1200}
-                unoptimized
-                className="w-full h-auto rounded-lg"
-              />
-            </div>
-          </div>
-        </div>
-      )}
 
     </div>
   );

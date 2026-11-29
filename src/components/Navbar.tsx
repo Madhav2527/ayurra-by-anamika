@@ -135,25 +135,11 @@ export default function Navbar() {
                   </span>
                 )}
               </button>
-
-              <Link
-                href="/admin"
-                className="text-[11px] font-semibold text-[#8C6828] hover:text-[#1C3326] bg-[#FAF5EE] px-2.5 py-1 rounded border border-[#DFCDB2] transition-colors"
-                title="Admin Control Center"
-              >
-                Admin
-              </Link>
             </div>
           </div>
 
           {/* Mobile Right Action (Bag) */}
           <div className="flex items-center space-x-2 lg:hidden">
-            <Link
-              href="/admin"
-              className="text-[10px] font-semibold text-[#8C6828] bg-[#FAF5EE] px-2 py-0.5 rounded border border-[#DFCDB2]"
-            >
-              Admin
-            </Link>
             <button
               type="button"
               onClick={openCart}
@@ -194,9 +180,6 @@ export default function Navbar() {
             </Link>
             <Link href="/track-order" onClick={() => setMobileMenuOpen(false)}>
               Track My Order
-            </Link>
-            <Link href="/admin" onClick={() => setMobileMenuOpen(false)} className="text-[#8C6828] font-semibold">
-              Admin Portal
             </Link>
           </div>
         </div>

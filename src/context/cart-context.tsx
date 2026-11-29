@@ -21,9 +21,16 @@ interface CartContextType {
   itemCount: number;
   subtotal: number;
   shippingFee: number;
+  freeDeliveryEnabled: boolean;
   freeShippingThreshold: number;
   amountNeededForFreeShipping: number;
   totalPayable: number;
+  activeSale?: {
+    enabled: boolean;
+    title: string;
+    discountPercent: number;
+    code?: string;
+  };
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -118,9 +125,26 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     return sum + unitPrice * item.quantity;
   }, 0);
 
-  const shippingFee = calculateShippingFee(subtotal, DEFAULT_PRICING_SETTINGS);
-  const freeShippingThreshold = DEFAULT_PRICING_SETTINGS.freeShippingThreshold;
-  const amountNeededForFreeShipping = Math.max(0, freeShippingThreshold - subtotal);
+  const [storeSettings, setStoreSettings] = useState(DEFAULT_PRICING_SETTINGS);
+
+  useEffect(() => {
+    fetch("/api/admin/settings")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.settings) {
+          setStoreSettings(data.settings);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const shippingFee = calculateShippingFee(subtotal, storeSettings);
+  const freeDeliveryEnabled = Boolean(
+    storeSettings.freeDeliveryEnabled ||
+      (storeSettings.activeSale?.enabled && storeSettings.activeSale?.freeDeliveryWithSale)
+  );
+  const freeShippingThreshold = storeSettings.freeShippingThreshold || 999999;
+  const amountNeededForFreeShipping = freeDeliveryEnabled ? Math.max(0, freeShippingThreshold - subtotal) : 0;
   const totalPayable = subtotal + shippingFee;
 
   return (
@@ -137,9 +161,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         itemCount,
         subtotal,
         shippingFee,
+        freeDeliveryEnabled,
         freeShippingThreshold,
         amountNeededForFreeShipping,
         totalPayable,
+        activeSale: storeSettings.activeSale,
       }}
     >
       {children}

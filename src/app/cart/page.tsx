@@ -13,9 +13,11 @@ export default function CartPage() {
     updateQuantity,
     subtotal,
     shippingFee,
+    freeDeliveryEnabled,
     amountNeededForFreeShipping,
     freeShippingThreshold,
     totalPayable,
+    activeSale,
   } = useCart();
 
   const [promoCode, setPromoCode] = useState("");
@@ -24,15 +26,28 @@ export default function CartPage() {
 
   const handleApplyPromo = (e: React.FormEvent) => {
     e.preventDefault();
-    if (promoCode.trim().toUpperCase() === "WELCOME10") {
+    if (!activeSale || !activeSale.enabled) {
+      setPromoError("No active promotional offers right now.");
+      return;
+    }
+
+    const cleanInput = promoCode.trim().toUpperCase();
+    const targetCode = (activeSale.code || "").trim().toUpperCase();
+
+    if (targetCode && cleanInput === targetCode) {
+      setPromoApplied(true);
+      setPromoError("");
+    } else if (!targetCode && activeSale.discountPercent > 0) {
       setPromoApplied(true);
       setPromoError("");
     } else {
-      setPromoError("Invalid code. Use WELCOME10 for 10% off your first order.");
+      setPromoError(`Invalid coupon code. Try ${targetCode || "active sale code"}.`);
     }
   };
 
-  const discountAmount = promoApplied ? Math.round(subtotal * 0.1) : 0;
+  const discountAmount = promoApplied && activeSale?.enabled
+    ? Math.round((subtotal * activeSale.discountPercent) / 100)
+    : 0;
   const finalPayable = Math.max(0, totalPayable - discountAmount);
 
   if (items.length === 0) {
@@ -74,24 +89,31 @@ export default function CartPage() {
         {/* Left Column: Cart Items List */}
         <div className="lg:col-span-8 space-y-6">
           
-          {/* Free Shipping Alert Bar */}
-          <div className="bg-ivory/60 border border-champagne/60 p-4">
-            {amountNeededForFreeShipping > 0 ? (
-              <p className="text-xs text-charcoal/80 font-sans">
-                Add <span className="font-semibold text-charcoal">₹{amountNeededForFreeShipping}</span> more to unlock <span className="font-semibold text-charcoal">FREE Express Shipping</span> across India.
-              </p>
-            ) : (
-              <p className="text-xs text-emerald-800 font-sans font-medium">
-                ✨ Complimentary Boutique Express Shipping Unlocked!
-              </p>
-            )}
-            <div className="w-full bg-[#E3D9CC] h-1.5 rounded-full mt-2 overflow-hidden">
-              <div
-                className="bg-taupe h-full rounded-full transition-all duration-500"
-                style={{ width: `${Math.min(100, Math.round((subtotal / freeShippingThreshold) * 100))}%` }}
-              />
+          {/* Delivery Alert Bar */}
+          {freeDeliveryEnabled ? (
+            <div className="bg-ivory/60 border border-champagne/60 p-4">
+              {amountNeededForFreeShipping > 0 ? (
+                <p className="text-xs text-charcoal/80 font-sans">
+                  Add <span className="font-semibold text-charcoal">₹{amountNeededForFreeShipping}</span> more to unlock <span className="font-semibold text-charcoal">FREE Express Shipping</span> across India.
+                </p>
+              ) : (
+                <p className="text-xs text-emerald-800 font-sans font-medium">
+                  ✨ Complimentary Boutique Express Shipping Unlocked!
+                </p>
+              )}
+              <div className="w-full bg-[#E3D9CC] h-1.5 rounded-full mt-2 overflow-hidden">
+                <div
+                  className="bg-taupe h-full rounded-full transition-all duration-500"
+                  style={{ width: `${Math.min(100, Math.round((subtotal / freeShippingThreshold) * 100))}%` }}
+                />
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="bg-white border border-[#DFCDB2] p-4 text-xs font-sans text-gray-700 flex items-center justify-between">
+              <span>Standard Domestic Shipping (Dispatched in 24–48h)</span>
+              <span className="font-bold text-[#1C3326]">₹{shippingFee}</span>
+            </div>
+          )}
 
           {/* Items Table */}
           <div className="space-y-6">

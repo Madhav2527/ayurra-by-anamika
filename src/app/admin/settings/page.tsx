@@ -1,16 +1,23 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Sparkles, Check, AlertCircle, RefreshCw } from "lucide-react";
+import { Sparkles, Check, AlertCircle, Tag, Truck, DollarSign, Megaphone, Shield } from "lucide-react";
 
 export default function AdminSettingsPage() {
-  const [markup, setMarkup] = useState(50);
+  // Promotion / Sale State
+  const [saleEnabled, setSaleEnabled] = useState(false);
+  const [saleTitle, setSaleTitle] = useState("");
+  const [discountPercent, setDiscountPercent] = useState<number>(10);
+  const [promoCode, setPromoCode] = useState("");
+  const [bannerText, setBannerText] = useState("");
+  const [freeDeliveryWithSale, setFreeDeliveryWithSale] = useState(false);
+
+  // Shipping & Pricing Settings
+  const [flatShippingFee, setFlatShippingFee] = useState(70);
+  const [freeDeliveryEnabled, setFreeDeliveryEnabled] = useState(false);
   const [freeShippingThreshold, setFreeShippingThreshold] = useState(999);
-  const [flatShippingFee, setFlatShippingFee] = useState(99);
-  const [announcement, setAnnouncement] = useState(
-    "AYURRA Grand Launch: 100% Pure Botanical Formulations | Free Shipping on orders over ₹999"
-  );
-  
+  const [defaultMarkup, setDefaultMarkup] = useState(50);
+
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -20,9 +27,20 @@ export default function AdminSettingsPage() {
       const res = await fetch("/api/admin/settings");
       const data = await res.json();
       if (res.ok && data.settings) {
-        setMarkup(data.settings.defaultMarkup || 100);
-        setFreeShippingThreshold(data.settings.freeShippingThreshold || 999);
-        setFlatShippingFee(data.settings.flatShippingFee || 99);
+        const s = data.settings;
+        setDefaultMarkup(s.defaultMarkup || 50);
+        setFlatShippingFee(s.flatShippingFee || 70);
+        setFreeDeliveryEnabled(s.freeDeliveryEnabled || false);
+        setFreeShippingThreshold(s.freeShippingThreshold || 999999);
+
+        if (s.activeSale) {
+          setSaleEnabled(s.activeSale.enabled || false);
+          setSaleTitle(s.activeSale.title || "");
+          setDiscountPercent(s.activeSale.discountPercent || 10);
+          setPromoCode(s.activeSale.code || "");
+          setBannerText(s.activeSale.bannerText || "");
+          setFreeDeliveryWithSale(s.activeSale.freeDeliveryWithSale || false);
+        }
       }
     } catch {
       // fallback
@@ -33,170 +51,332 @@ export default function AdminSettingsPage() {
     loadSettings();
   }, []);
 
-  const handleUpdateMarkup = async (e: React.FormEvent) => {
+  const handleSaveAllSettings = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
     setMessage("");
     setError("");
 
     try {
+      const payload = {
+        defaultMarkup: Number(defaultMarkup),
+        flatShippingFee: Number(flatShippingFee),
+        freeDeliveryEnabled: Boolean(freeDeliveryEnabled),
+        freeShippingThreshold: freeDeliveryEnabled ? Number(freeShippingThreshold) : 999999,
+        activeSale: {
+          enabled: Boolean(saleEnabled),
+          title: saleTitle,
+          discountPercent: Number(discountPercent),
+          code: promoCode.trim().toUpperCase(),
+          bannerText: bannerText.trim(),
+          freeDeliveryWithSale: Boolean(freeDeliveryWithSale),
+        },
+      };
+
       const res = await fetch("/api/admin/settings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ defaultMarkup: markup }),
+        body: JSON.stringify(payload),
       });
 
       const data = await res.json();
       if (res.ok && data.success) {
-        setMessage(
-          `Success! Default markup updated to ₹${data.newMarkup}. Recalculated prices for ${data.updatedCount} products.`
-        );
+        setMessage("Store settings & promotions updated successfully! Changes are live across the website.");
       } else {
-        setError(data.error || "Failed to update markup settings.");
+        setError(data.error || "Failed to save settings.");
       }
     } catch {
-      setError("Network error occurred.");
+      setError("Network error occurred while saving.");
     } finally {
       setSaving(false);
     }
   };
 
   return (
-    <div className="max-w-3xl space-y-8">
+    <div className="max-w-4xl space-y-8 pb-16">
       
       {/* Header */}
-      <div className="border-b border-[#EBE3D8] pb-4">
-        <span className="text-xs uppercase tracking-[0.25em] text-taupe font-sans block">
-          Configuration &amp; Pricing Rule
+      <div className="border-b border-[#EBE3D8] pb-5">
+        <span className="text-xs uppercase tracking-[0.25em] text-taupe font-sans block mb-1">
+          Store Operations &bull; Commercial Control
         </span>
         <h1 className="font-serif text-3xl text-charcoal">
-          Global Boutique Settings
+          Promotions, Pricing &amp; Delivery Settings
         </h1>
+        <p className="text-xs text-charcoal/70 font-sans mt-1">
+          Manage promotional sales, discount percentages, announcements, and nationwide delivery rules.
+        </p>
       </div>
 
       {message && (
-        <div className="bg-emerald-50 border border-emerald-200 p-4 text-xs font-sans text-emerald-800 flex items-center gap-2">
-          <Check className="w-4 h-4 shrink-0" />
-          <span>{message}</span>
+        <div className="bg-emerald-50 border border-emerald-300 p-4 text-xs font-sans text-emerald-900 flex items-center gap-2 rounded-md">
+          <Check className="w-4 h-4 shrink-0 text-emerald-700" />
+          <span className="font-medium">{message}</span>
         </div>
       )}
 
       {error && (
-        <div className="bg-rose-50 border border-rose-200 p-4 text-xs font-sans text-rose-800 flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 shrink-0" />
+        <div className="bg-rose-50 border border-rose-300 p-4 text-xs font-sans text-rose-900 flex items-center gap-2 rounded-md">
+          <AlertCircle className="w-4 h-4 shrink-0 text-rose-700" />
           <span>{error}</span>
         </div>
       )}
 
-      {/* 1. DYNAMIC PRICING ENGINE CONFIGURATION */}
-      <div className="bg-white border-2 border-champagne p-6 sm:p-8 space-y-6 shadow-sm">
-        <div className="flex items-center gap-3 border-b border-champagne pb-4">
-          <div className="w-10 h-10 rounded-full bg-ivory flex items-center justify-center text-taupe-dark">
-            <Sparkles className="w-5 h-5" />
+      <form onSubmit={handleSaveAllSettings} className="space-y-8">
+        
+        {/* 1. SALE & PROMOTION MANAGER */}
+        <div className="bg-white border-2 border-[#DFCDB2] p-6 sm:p-8 space-y-6 shadow-sm rounded-lg">
+          <div className="flex items-center justify-between border-b border-[#DFCDB2] pb-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-[#FAF5EE] border border-[#DFCDB2] flex items-center justify-center text-[#8C6828]">
+                <Tag className="w-5 h-5" />
+              </div>
+              <div>
+                <h2 className="font-serif text-xl text-[#1C3326]">
+                  Live Sale &amp; Promotion Manager
+                </h2>
+                <p className="text-xs text-charcoal/70 font-sans">
+                  Choose what sale to put on, set discount rates, and toggle live storewide promotions.
+                </p>
+              </div>
+            </div>
+
+            {/* Live Toggle Pill */}
+            <div className="flex items-center gap-2">
+              <span className={`text-xs font-sans font-bold uppercase tracking-wider ${saleEnabled ? "text-emerald-700" : "text-gray-500"}`}>
+                {saleEnabled ? "🔥 Sale Active" : "Sale Inactive"}
+              </span>
+              <button
+                type="button"
+                onClick={() => setSaleEnabled(!saleEnabled)}
+                className={`relative inline-flex h-6 w-12 items-center rounded-full transition-colors focus:outline-none ${
+                  saleEnabled ? "bg-[#1C3326]" : "bg-gray-300"
+                }`}
+                role="switch"
+                aria-checked={saleEnabled}
+              >
+                <span
+                  className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                    saleEnabled ? "translate-x-7" : "translate-x-1"
+                  }`}
+                />
+              </button>
+            </div>
           </div>
-          <div>
-            <h2 className="font-serif text-xl text-charcoal">
-              Automated Pricing Rule &amp; Default Markup
-            </h2>
-            <p className="text-xs text-charcoal/70 font-sans">
-              Rule: <code className="bg-ivory px-1.5 py-0.5 font-mono text-charcoal font-semibold">Selling Price = Supplier Cost + Markup</code>
-            </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs font-sans">
+            <div className="space-y-1.5 sm:col-span-2">
+              <label className="block text-charcoal font-semibold uppercase tracking-wider">
+                Sale Event Name / Campaign Title
+              </label>
+              <input
+                type="text"
+                value={saleTitle}
+                onChange={(e) => setSaleTitle(e.target.value)}
+                placeholder="e.g. Festive Glow Sale / Anamika's Seasonal Blessing"
+                className="w-full bg-[#FAF7F2] border border-[#DFCDB2] p-3 text-xs text-charcoal focus:outline-none focus:border-[#1C3326] rounded"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="block text-charcoal font-semibold uppercase tracking-wider">
+                Discount Rate (%)
+              </label>
+              <div className="flex items-center">
+                <input
+                  type="number"
+                  min="0"
+                  max="70"
+                  value={discountPercent}
+                  onChange={(e) => setDiscountPercent(Number(e.target.value))}
+                  className="w-full bg-[#FAF7F2] border border-[#DFCDB2] p-3 text-xs text-charcoal focus:outline-none focus:border-[#1C3326] rounded-l"
+                />
+                <span className="bg-[#FAF5EE] border border-l-0 border-[#DFCDB2] px-3.5 py-3 text-xs text-charcoal font-bold rounded-r">
+                  %
+                </span>
+              </div>
+              <p className="text-[11px] text-charcoal/60">
+                Automatically deducted on cart &amp; checkout when active.
+              </p>
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="block text-charcoal font-semibold uppercase tracking-wider">
+                Promo Code (Optional)
+              </label>
+              <input
+                type="text"
+                value={promoCode}
+                onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
+                placeholder="e.g. GLOW15 (leave blank to auto-apply to all)"
+                className="w-full bg-[#FAF7F2] border border-[#DFCDB2] p-3 text-xs text-charcoal uppercase focus:outline-none focus:border-[#1C3326] rounded font-mono"
+              />
+              <p className="text-[11px] text-charcoal/60">
+                If provided, shoppers enter this code in cart or checkout.
+              </p>
+            </div>
+
+            <div className="space-y-1.5 sm:col-span-2">
+              <label className="block text-charcoal font-semibold uppercase tracking-wider">
+                Storewide Announcement Banner Text
+              </label>
+              <input
+                type="text"
+                value={bannerText}
+                onChange={(e) => setBannerText(e.target.value)}
+                placeholder="e.g. Festive Special: Enjoy 15% off all handcrafted remedies this week!"
+                className="w-full bg-[#FAF7F2] border border-[#DFCDB2] p-3 text-xs text-charcoal focus:outline-none focus:border-[#1C3326] rounded"
+              />
+              <p className="text-[11px] text-charcoal/60">
+                Appears at the very top of every page on the storefront when the sale is active.
+              </p>
+            </div>
+
+            <div className="sm:col-span-2 pt-2 border-t border-[#DFCDB2]/60 flex items-center justify-between">
+              <div>
+                <span className="font-semibold text-charcoal block">
+                  Include Free Delivery with this Sale?
+                </span>
+                <span className="text-[11px] text-charcoal/70 block">
+                  Currently disabled. Enable only if you wish to offer zero-cost delivery during this specific promotion.
+                </span>
+              </div>
+              <input
+                type="checkbox"
+                checked={freeDeliveryWithSale}
+                onChange={(e) => setFreeDeliveryWithSale(e.target.checked)}
+                className="w-5 h-5 text-[#1C3326] rounded cursor-pointer"
+              />
+            </div>
           </div>
         </div>
 
-        <form onSubmit={handleUpdateMarkup} className="space-y-4 text-xs font-sans">
-          <div className="space-y-1.5">
-            <label className="block text-charcoal font-medium uppercase tracking-wider">
-              Default Markup Amount (₹)
+        {/* 2. SHIPPING & DELIVERY RULES */}
+        <div className="bg-white border border-[#EBE3D8] p-6 sm:p-8 space-y-6 shadow-sm rounded-lg">
+          <div className="flex items-center gap-3 border-b border-[#EBE3D8] pb-4">
+            <div className="w-10 h-10 rounded-full bg-[#FAF5EE] border border-[#DFCDB2] flex items-center justify-center text-[#8C6828]">
+              <Truck className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="font-serif text-xl text-[#1C3326]">
+                Nationwide Delivery &amp; Shipping Charges
+              </h2>
+              <p className="text-xs text-charcoal/70 font-sans">
+                Set standard delivery charges across Indian PIN codes.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs font-sans">
+            <div className="space-y-1.5">
+              <label className="block text-charcoal font-semibold uppercase tracking-wider">
+                Standard Express Shipping Fee (₹)
+              </label>
+              <div className="flex items-center">
+                <span className="bg-[#FAF5EE] border border-r-0 border-[#DFCDB2] px-3.5 py-3 text-xs text-charcoal font-bold rounded-l">
+                  ₹
+                </span>
+                <input
+                  type="number"
+                  min="0"
+                  value={flatShippingFee}
+                  onChange={(e) => setFlatShippingFee(Number(e.target.value))}
+                  className="w-full bg-[#FAF7F2] border border-[#DFCDB2] p-3 text-xs text-charcoal focus:outline-none focus:border-[#1C3326] rounded-r"
+                />
+              </div>
+              <p className="text-[11px] text-charcoal/60">
+                Applied to all standard orders dispatched via BlueDart / Delhivery.
+              </p>
+            </div>
+
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between">
+                <label className="block text-charcoal font-semibold uppercase tracking-wider">
+                  Permanent Free Delivery Policy
+                </label>
+                <span className={`text-[11px] font-bold ${freeDeliveryEnabled ? "text-emerald-700" : "text-gray-500"}`}>
+                  {freeDeliveryEnabled ? "Enabled" : "Disabled (No Free Delivery)"}
+                </span>
+              </div>
+              <div className="flex items-center gap-3 pt-2">
+                <input
+                  type="checkbox"
+                  id="enableFreeDelivery"
+                  checked={freeDeliveryEnabled}
+                  onChange={(e) => setFreeDeliveryEnabled(e.target.checked)}
+                  className="w-5 h-5 text-[#1C3326] rounded cursor-pointer"
+                />
+                <label htmlFor="enableFreeDelivery" className="text-xs text-charcoal/80 cursor-pointer">
+                  Enable Free Delivery threshold for orders over a specific value
+                </label>
+              </div>
+
+              {freeDeliveryEnabled && (
+                <div className="pt-2">
+                  <label className="block text-[11px] text-charcoal font-medium">Free Delivery Minimum Order (₹)</label>
+                  <input
+                    type="number"
+                    value={freeShippingThreshold}
+                    onChange={(e) => setFreeShippingThreshold(Number(e.target.value))}
+                    className="w-full mt-1 bg-[#FAF7F2] border border-[#DFCDB2] p-2 text-xs text-charcoal rounded"
+                  />
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* 3. PRODUCT PRICING ENGINE */}
+        <div className="bg-white border border-[#EBE3D8] p-6 sm:p-8 space-y-6 shadow-sm rounded-lg">
+          <div className="flex items-center gap-3 border-b border-[#EBE3D8] pb-4">
+            <div className="w-10 h-10 rounded-full bg-[#FAF5EE] border border-[#DFCDB2] flex items-center justify-center text-[#8C6828]">
+              <DollarSign className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="font-serif text-xl text-[#1C3326]">
+                Global Profit Margin &amp; Default Markup
+              </h2>
+              <p className="text-xs text-charcoal/70 font-sans">
+                Base profit margin added to products when calculating selling prices from supplier costs.
+              </p>
+            </div>
+          </div>
+
+          <div className="max-w-xs space-y-1.5 text-xs font-sans">
+            <label className="block text-charcoal font-semibold uppercase tracking-wider">
+              Default Markup (₹)
             </label>
-            <div className="flex max-w-xs">
-              <span className="inline-flex items-center px-3 bg-ivory border border-r-0 border-champagne text-charcoal font-medium">
+            <div className="flex items-center">
+              <span className="bg-[#FAF5EE] border border-r-0 border-[#DFCDB2] px-3.5 py-3 text-xs text-charcoal font-bold rounded-l">
                 ₹
               </span>
               <input
                 type="number"
                 min="0"
-                step="5"
-                required
-                value={markup}
-                onChange={(e) => setMarkup(Number(e.target.value))}
-                className="w-full bg-ivory/30 border border-champagne p-3 text-sm font-semibold font-mono text-charcoal focus:outline-none focus:border-charcoal"
+                value={defaultMarkup}
+                onChange={(e) => setDefaultMarkup(Number(e.target.value))}
+                className="w-full bg-[#FAF7F2] border border-[#DFCDB2] p-3 text-xs text-charcoal focus:outline-none focus:border-[#1C3326] rounded-r"
               />
             </div>
-            <p className="text-[11px] text-taupe leading-relaxed pt-1 font-light">
-              Modifying this value will instantly recalculate customer selling prices across the catalogue for all products that do not have custom price overrides. Supplier costs remain strictly confidential and hidden from customers.
+            <p className="text-[11px] text-charcoal/60">
+              Selling Price = Supplier Cost + Markup (e.g. ₹150 + ₹{defaultMarkup} = ₹{150 + defaultMarkup}).
             </p>
           </div>
-
-          <div className="pt-2">
-            <button
-              type="submit"
-              disabled={saving}
-              className="btn-boutique-primary py-3 px-6 text-xs flex items-center gap-2 disabled:opacity-50"
-            >
-              <RefreshCw className={`w-4 h-4 ${saving ? "animate-spin" : ""}`} />
-              <span>{saving ? "Recalculating Catalogue..." : `Apply ₹${markup} Markup Globally`}</span>
-            </button>
-          </div>
-        </form>
-      </div>
-
-      {/* 2. SHIPPING & ANNOUNCEMENT SETTINGS */}
-      <div className="bg-white border border-[#EBE3D8] p-6 sm:p-8 space-y-6 shadow-sm">
-        <h2 className="font-serif text-xl text-charcoal border-b border-[#EBE3D8] pb-3">
-          Shipping &amp; Logistics Rules
-        </h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-sans">
-          <div className="space-y-1">
-            <label className="block text-charcoal font-medium uppercase tracking-wider">
-              Free Shipping Threshold (₹)
-            </label>
-            <input
-              type="number"
-              value={freeShippingThreshold}
-              onChange={(e) => setFreeShippingThreshold(Number(e.target.value))}
-              className="w-full bg-ivory/30 border border-champagne p-2.5 text-xs text-charcoal font-mono focus:outline-none"
-            />
-            <span className="text-[10px] text-taupe block">Orders at or above this amount receive free shipping</span>
-          </div>
-
-          <div className="space-y-1">
-            <label className="block text-charcoal font-medium uppercase tracking-wider">
-              Flat Shipping Fee (₹)
-            </label>
-            <input
-              type="number"
-              value={flatShippingFee}
-              onChange={(e) => setFlatShippingFee(Number(e.target.value))}
-              className="w-full bg-ivory/30 border border-champagne p-2.5 text-xs text-charcoal font-mono focus:outline-none"
-            />
-            <span className="text-[10px] text-taupe block">Charged on domestic orders below threshold</span>
-          </div>
-
-          <div className="sm:col-span-2 space-y-1">
-            <label className="block text-charcoal font-medium uppercase tracking-wider">
-              Announcement Bar Text
-            </label>
-            <input
-              type="text"
-              value={announcement}
-              onChange={(e) => setAnnouncement(e.target.value)}
-              className="w-full bg-ivory/30 border border-champagne p-2.5 text-xs text-charcoal focus:outline-none"
-            />
-          </div>
         </div>
 
+        {/* Submit Button */}
         <div className="pt-2">
           <button
-            type="button"
-            onClick={() => setMessage("Shipping settings updated in session.")}
-            className="btn-boutique-secondary py-2.5 px-5 text-xs"
+            type="submit"
+            disabled={saving}
+            className="bg-[#1C3326] hover:bg-[#2A4C39] text-[#FAF7F2] py-4 px-10 rounded text-xs uppercase tracking-widest font-bold transition-all shadow-md disabled:opacity-50 flex items-center justify-center gap-2"
           >
-            Save Shipping Parameters
+            <span>{saving ? "Saving Store Configuration..." : "Save All Store & Sale Settings"}</span>
+            <Check className="w-4 h-4" />
           </button>
         </div>
-      </div>
+
+      </form>
 
     </div>
   );

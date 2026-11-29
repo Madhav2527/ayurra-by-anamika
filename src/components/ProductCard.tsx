@@ -47,7 +47,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
             onError={(e) => {
               const target = e.target as HTMLImageElement;
               target.srcset = "";
-              target.src = "/images/products/IMG_7148_crop_01_product_1.jpg";
+              target.src = "/images/products/winter-moisturiser.jpg";
             }}
             className={`object-cover object-center transition-all duration-700 group-hover:scale-105 ${
               secondaryImageUrl ? "group-hover:opacity-0" : ""
@@ -70,17 +70,17 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
         {/* Badges */}
         <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
           {product.is_bestseller && (
-            <span className="bg-[#2D2A26] text-[#FAF8F5] text-[9px] uppercase tracking-wider px-2.5 py-1 font-sans font-semibold flex items-center gap-1 shadow-sm">
+            <span className="bg-[#1C3326] text-[#FAF8F5] text-[9px] uppercase tracking-wider px-2.5 py-1 font-sans font-semibold flex items-center gap-1 shadow-sm">
               <span>🔥 Hottest Pick</span>
             </span>
           )}
           {product.is_new && !product.is_bestseller && (
-            <span className="bg-ivory text-charcoal text-[9px] uppercase tracking-widest px-2.5 py-1 font-sans font-medium border border-champagne">
-              ✦ New Drop
+            <span className="bg-white/95 text-[#1C3326] text-[9px] uppercase tracking-widest px-2.5 py-1 font-sans font-medium border border-[#C5A059]">
+              ✦ Fresh Batch
             </span>
           )}
           {product.stock <= 5 && product.stock > 0 && (
-            <span className="bg-amber-50 text-amber-900 border border-amber-200 text-[9px] uppercase tracking-widest px-2 py-0.5 font-sans">
+            <span className="bg-amber-50 text-amber-900 border border-amber-200 text-[9px] uppercase tracking-widest px-2 py-0.5 font-sans font-medium">
               Only {product.stock} left
             </span>
           )}
@@ -94,7 +94,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
             e.stopPropagation();
             addItem(product, product.variants[0], 1);
           }}
-          className="absolute bottom-3 inset-x-3 bg-white/95 backdrop-blur-sm text-charcoal text-[11px] uppercase tracking-widest py-2.5 px-4 font-sans font-medium shadow-sm border border-champagne opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hidden sm:flex items-center justify-center gap-1.5 hover:bg-charcoal hover:text-white"
+          className="absolute bottom-3 inset-x-3 bg-white/95 backdrop-blur-sm text-[#1C3326] text-[11px] uppercase tracking-widest py-2.5 px-4 font-sans font-bold shadow-sm border border-[#C5A059] opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hidden sm:flex items-center justify-center gap-1.5 hover:bg-[#1C3326] hover:text-white"
           aria-label={`Quick add ${product.name} to shopping bag`}
         >
           <Plus className="w-3.5 h-3.5" />
@@ -105,22 +105,18 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
       {/* Product Information */}
       <div className="p-4 flex flex-col flex-1 justify-between bg-white">
         <div>
-          <span className="text-[10px] uppercase tracking-widest text-taupe font-sans block mb-1">
-            {product.subcategory === "claw-clips"
-              ? "Claw Clip"
-              : product.subcategory === "hair-bows"
-              ? "Hair Bow"
-              : product.subcategory.replace("-", " ")}
+          <span className="text-[10px] uppercase tracking-widest text-[#8C6828] font-sans block mb-1 font-semibold">
+            {product.category.replace("-", " ")}
           </span>
           <Link href={`/product/${product.slug}`} className="block">
-            <h3 className="font-serif text-base sm:text-lg text-charcoal leading-snug line-clamp-1 hover:text-taupe transition-colors">
+            <h3 className="font-serif text-base sm:text-lg text-[#1C3326] font-bold leading-snug line-clamp-1 hover:text-[#8C6828] transition-colors">
               {product.name}
             </h3>
           </Link>
         </div>
 
-        <div className="mt-3 pt-3 border-t border-[#EBE3D8]/60 flex items-center justify-between">
-          <span className="font-sans text-sm font-medium text-charcoal tracking-wide">
+        <div className="mt-3 pt-3 border-t border-[#E8E2D9] flex items-center justify-between">
+          <span className="font-sans text-sm font-bold text-[#1C3326] tracking-wide">
             ₹{product.selling_price.toLocaleString("en-IN")}
           </span>
 
@@ -128,7 +124,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
           <button
             type="button"
             onClick={() => addItem(product, product.variants[0], 1)}
-            className="sm:hidden p-1.5 text-charcoal hover:text-taupe border border-champagne rounded-none"
+            className="sm:hidden p-1.5 text-[#1C3326] hover:text-[#8C6828] border border-[#DFCDB2] rounded"
             aria-label={`Add ${product.name} to bag`}
           >
             <Plus className="w-4 h-4" />

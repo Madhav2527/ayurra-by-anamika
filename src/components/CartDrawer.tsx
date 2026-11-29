@@ -14,6 +14,7 @@ export default function CartDrawer() {
     updateQuantity,
     subtotal,
     shippingFee,
+    freeDeliveryEnabled,
     amountNeededForFreeShipping,
     freeShippingThreshold,
     totalPayable,
@@ -21,7 +22,9 @@ export default function CartDrawer() {
 
   if (!isOpen) return null;
 
-  const freeShippingProgress = Math.min(100, Math.round((subtotal / freeShippingThreshold) * 100));
+  const freeShippingProgress = freeDeliveryEnabled
+    ? Math.min(100, Math.round((subtotal / freeShippingThreshold) * 100))
+    : 0;
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">
@@ -52,24 +55,31 @@ export default function CartDrawer() {
             </button>
           </div>
 
-          {/* Free Shipping Progress Indicator */}
-          <div className="bg-ivory/60 px-6 py-3.5 border-b border-[#EBE3D8]">
-            {amountNeededForFreeShipping > 0 ? (
-              <p className="text-xs text-charcoal/80 font-sans">
-                Add <span className="font-semibold text-charcoal">₹{amountNeededForFreeShipping}</span> more to unlock <span className="font-semibold text-charcoal">FREE Express Shipping</span>!
-              </p>
-            ) : (
-              <p className="text-xs text-emerald-800 font-sans font-medium flex items-center gap-1.5">
-                <span>✨ You have unlocked Complimentary Express Shipping!</span>
-              </p>
-            )}
-            <div className="w-full bg-[#E3D9CC] h-1.5 rounded-full mt-2 overflow-hidden">
-              <div
-                className="bg-taupe h-full rounded-full transition-all duration-500"
-                style={{ width: `${freeShippingProgress}%` }}
-              />
+          {/* Delivery Indicator */}
+          {freeDeliveryEnabled ? (
+            <div className="bg-ivory/60 px-6 py-3.5 border-b border-[#EBE3D8]">
+              {amountNeededForFreeShipping > 0 ? (
+                <p className="text-xs text-charcoal/80 font-sans">
+                  Add <span className="font-semibold text-charcoal">₹{amountNeededForFreeShipping}</span> more to unlock <span className="font-semibold text-charcoal">FREE Express Shipping</span>!
+                </p>
+              ) : (
+                <p className="text-xs text-emerald-800 font-sans font-medium flex items-center gap-1.5">
+                  <span>✨ You have unlocked Complimentary Express Shipping!</span>
+                </p>
+              )}
+              <div className="w-full bg-[#E3D9CC] h-1.5 rounded-full mt-2 overflow-hidden">
+                <div
+                  className="bg-taupe h-full rounded-full transition-all duration-500"
+                  style={{ width: `${freeShippingProgress}%` }}
+                />
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="bg-[#FAF7F2] px-6 py-2.5 border-b border-[#EBE3D8] text-xs font-sans text-gray-700 flex items-center justify-between">
+              <span>Standard Express Dispatch</span>
+              <span className="font-semibold text-[#1C3326]">Delivery: ₹{shippingFee}</span>
+            </div>
+          )}
 
           {/* Items List */}
           <div className="flex-1 overflow-y-auto p-6 space-y-6">

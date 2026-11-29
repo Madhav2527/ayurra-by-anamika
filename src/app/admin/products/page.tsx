@@ -71,12 +71,13 @@ export default function AdminProductsPage() {
   const [formData, setFormData] = useState({
     name: "",
     category: "creams" as ProductCategory,
-    subcategory: "day-night-creams" as ProductSubcategory,
+    subcategory: "winter-care" as ProductSubcategory,
     description: "",
     supplier_cost: 150,
+    selling_price: 249,
     custom_markup: null as number | null,
-    stock: 20,
-    image_url: "/images/products/IMG_7148_crop_01_product_1.jpg",
+    stock: 30,
+    image_url: "/images/products/winter-moisturiser.jpg",
     is_featured: false,
     is_bestseller: false,
     is_new: true,
@@ -260,18 +261,19 @@ export default function AdminProductsPage() {
     setCustomSubcategoryModal("");
     setFormData({
       name: "",
-      category: "press-on-nails",
-      subcategory: "press-on-nails",
+      category: "creams",
+      subcategory: "winter-care",
       description: "",
-      supplier_cost: 250,
+      supplier_cost: 150,
+      selling_price: 249,
       custom_markup: null,
-      stock: 20,
-      image_url: "https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80",
+      stock: 30,
+      image_url: "/images/products/winter-moisturiser.jpg",
       is_featured: false,
       is_bestseller: false,
       is_new: true,
       is_visible: true,
-      tags: "nails, press-on, handcrafted, boutique",
+      tags: "ayurvedic, herbal, pure, handmade",
     });
     setModalOpen(true);
   };
@@ -293,6 +295,7 @@ export default function AdminProductsPage() {
       subcategory: p.subcategory,
       description: p.description,
       supplier_cost: p.supplier_cost,
+      selling_price: p.selling_price,
       custom_markup: p.custom_markup ?? null,
       stock: p.stock,
       image_url: p.images[0]?.image_url || "",
@@ -323,6 +326,7 @@ export default function AdminProductsPage() {
         subcategory: formData.subcategory,
         description: formData.description,
         supplier_cost: Number(formData.supplier_cost),
+        selling_price: Number(formData.selling_price || calculatedSellingPrice),
         custom_markup: formData.custom_markup !== null ? Number(formData.custom_markup) : null,
         stock: Number(formData.stock),
         is_featured: formData.is_featured,
@@ -1233,43 +1237,46 @@ export default function AdminProductsPage() {
                   )}
                 </div>
 
-                {/* PRICING ENGINE CALCULATION BOX */}
-                <div className="sm:col-span-2 bg-ivory/60 border border-champagne p-4 space-y-3">
-                  <span className="text-[10px] uppercase tracking-wider font-semibold text-charcoal flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-taupe-dark" />
-                    Automated Pricing Engine
+                {/* PRICING & SELLING PRICE SETTING */}
+                <div className="sm:col-span-2 bg-emerald-50/50 border border-emerald-200 p-4 space-y-3 rounded">
+                  <span className="text-[10px] uppercase tracking-wider font-semibold text-emerald-900 flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
+                    Product Pricing &amp; Customer Selling Price
                   </span>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1">
-                      <label className="block text-charcoal font-medium uppercase tracking-wider">
-                        Supplier Cost (₹) *
+                      <label className="block text-emerald-950 font-bold uppercase tracking-wider">
+                        Customer Selling Price (₹) *
                       </label>
                       <input
                         type="number"
-                        min="0"
+                        min="1"
                         required
-                        value={formData.supplier_cost}
-                        onChange={(e) => setFormData({ ...formData, supplier_cost: Number(e.target.value) })}
-                        className="w-full bg-white border border-champagne p-2.5 text-xs text-charcoal font-mono focus:outline-none focus:border-charcoal"
+                        value={formData.selling_price}
+                        onChange={(e) => setFormData({ ...formData, selling_price: Number(e.target.value) })}
+                        placeholder="e.g. 249"
+                        className="w-full bg-white border-2 border-emerald-600/50 p-2.5 text-sm font-bold font-mono text-emerald-950 focus:outline-none focus:border-emerald-800 rounded"
                       />
-                      <span className="text-[10px] text-taupe block">
-                        Confidential &bull; Never visible to customer
+                      <span className="text-[10px] text-emerald-800 font-medium block">
+                        Visible on storefront. Customers pay this exact price.
                       </span>
                     </div>
 
                     <div className="space-y-1">
                       <label className="block text-charcoal font-medium uppercase tracking-wider">
-                        Calculated Selling Price (₹)
+                        Internal Supplier / Herbal Cost (₹)
                       </label>
-                      <div className="w-full bg-white border border-champagne p-2.5 text-sm font-semibold font-mono text-emerald-800 flex items-center justify-between">
-                        <span>₹{calculatedSellingPrice}</span>
-                        <span className="text-[10px] font-sans font-normal text-taupe">
-                          (Cost + ₹{calculatedSellingPrice - formData.supplier_cost} Markup)
-                        </span>
-                      </div>
+                      <input
+                        type="number"
+                        min="0"
+                        value={formData.supplier_cost}
+                        onChange={(e) => setFormData({ ...formData, supplier_cost: Number(e.target.value) })}
+                        placeholder="e.g. 150"
+                        className="w-full bg-white border border-champagne p-2.5 text-xs text-charcoal font-mono focus:outline-none focus:border-charcoal rounded"
+                      />
                       <span className="text-[10px] text-taupe block">
-                        Customer sees this exact price
+                        Gross Profit: ₹{Math.max(0, formData.selling_price - formData.supplier_cost)} per unit
                       </span>
                     </div>
                   </div>

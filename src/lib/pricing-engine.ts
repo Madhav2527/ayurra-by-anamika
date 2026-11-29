@@ -4,20 +4,40 @@
 // Rule: Selling Price = Supplier Cost + Markup (Default ₹50)
 // ==============================================================================
 
+export interface ActiveSaleSettings {
+  enabled: boolean;
+  title: string;
+  discountPercent: number; // e.g. 10 for 10%
+  code: string; // e.g. "AYURRA10"
+  bannerText: string;
+  freeDeliveryWithSale: boolean;
+}
+
 export interface PricingSettings {
   defaultMarkup: number; // default ₹50
-  freeShippingThreshold: number; // default ₹999
-  flatShippingFee: number; // default ₹99
+  freeDeliveryEnabled: boolean; // default false (no free delivery)
+  freeShippingThreshold: number; // default 999999 (disabled)
+  flatShippingFee: number; // default ₹70
   paymentGatewayFeePercent: number; // default 2% for Razorpay
   paymentGatewayGstPercent: number; // default 18% on gateway fee
+  activeSale: ActiveSaleSettings;
 }
 
 export const DEFAULT_PRICING_SETTINGS: PricingSettings = {
   defaultMarkup: 50,
-  freeShippingThreshold: 999,
-  flatShippingFee: 99,
+  freeDeliveryEnabled: false,
+  freeShippingThreshold: 999999,
+  flatShippingFee: 70,
   paymentGatewayFeePercent: 0.02, // 2%
   paymentGatewayGstPercent: 0.18, // 18%
+  activeSale: {
+    enabled: false,
+    title: "",
+    discountPercent: 0,
+    code: "",
+    bannerText: "",
+    freeDeliveryWithSale: false,
+  },
 };
 
 /**
@@ -35,13 +55,36 @@ export function calculateSellingPrice(supplierCost: number, customMarkup?: numbe
 }
 
 /**
- * Calculates shipping fee based on subtotal.
- * Orders >= freeShippingThreshold (₹999) receive FREE shipping.
- * Otherwise, flat shipping fee (₹99) applies.
+ * Calculates shipping fee based on subtotal and admin settings.
+ * Default: Standard shipping fee applies (₹70) with NO free delivery unless explicitly enabled in admin.
  */
 export function calculateShippingFee(subtotal: number, settings: PricingSettings = DEFAULT_PRICING_SETTINGS): number {
   if (subtotal <= 0) return 0;
-  return subtotal >= settings.freeShippingThreshold ? 0 : settings.flatShippingFee;
+  // If free delivery is explicitly enabled in admin and threshold is met
+  if (settings.freeDeliveryEnabled && subtotal >= settings.freeShippingThreshold) {
+    return 0;
+  }
+  // If an active sale specifically has free delivery enabled
+  if (settings.activeSale?.enabled && settings.activeSale?.freeDeliveryWithSale) {
+    return 0;
+  }
+  return settings.flatShippingFee;
+}
+
+/**
+ * Calculates discount based on active sale settings.
+ */
+export function calculateDiscount(subtotal: number, settings: PricingSettings = DEFAULT_PRICING_SETTINGS, appliedCode?: string): number {
+  if (subtotal <= 0) return 0;
+  if (!settings.activeSale || !settings.activeSale.enabled) return 0;
+
+  // If sale requires a code and code doesn't match
+  if (settings.activeSale.code && settings.activeSale.code.trim().toUpperCase() !== appliedCode?.trim().toUpperCase()) {
+    return 0;
+  }
+
+  const percent = settings.activeSale.discountPercent || 0;
+  return Math.round((subtotal * percent) / 100);
 }
 
 /**

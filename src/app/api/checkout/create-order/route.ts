@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import crypto from "crypto";
-import { getProductByIdAdmin, createOrder, updateOrderStatusAdmin } from "@/lib/store";
+import { getProductByIdAdmin, createOrder, updateOrderStatusAdmin, getStoreSettings } from "@/lib/store";
 import { calculateShippingFee, DEFAULT_PRICING_SETTINGS, calculateContribution } from "@/lib/pricing-engine";
 import { OrderItem, CustomerAddress } from "@/lib/types";
 
@@ -77,7 +77,8 @@ export async function POST(req: Request) {
       });
     }
 
-    const shippingFee = calculateShippingFee(serverSubtotal, DEFAULT_PRICING_SETTINGS);
+    const storeSettings = getStoreSettings();
+    const shippingFee = calculateShippingFee(serverSubtotal, storeSettings);
     const totalPayable = serverSubtotal + shippingFee;
 
     // Calculate contribution metrics

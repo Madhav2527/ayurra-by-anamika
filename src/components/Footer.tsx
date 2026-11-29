@@ -163,21 +163,16 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Policies & Trust */}
+          {/* Policies */}
           <div className="md:col-span-3 space-y-3">
             <h5 className="text-xs uppercase tracking-widest font-sans font-bold text-[#1C3326]">
-              Policies &amp; Admin
+              Policies &amp; Trust
             </h5>
             <ul className="space-y-2 text-xs font-sans text-gray-700">
               <li><Link href="/shipping-policy" className="hover:text-[#8C6828] transition-colors">Shipping Policy</Link></li>
               <li><Link href="/returns-policy" className="hover:text-[#8C6828] transition-colors">Returns &amp; Refund Policy</Link></li>
               <li><Link href="/privacy-policy" className="hover:text-[#8C6828] transition-colors">Privacy Policy</Link></li>
               <li><Link href="/terms" className="hover:text-[#8C6828] transition-colors">Terms &amp; Conditions</Link></li>
-              <li className="pt-2">
-                <Link href="/admin" className="text-xs font-semibold text-[#8C6828] hover:underline flex items-center gap-1">
-                  🔒 Admin Portal &amp; Orders Manager
-                </Link>
-              </li>
             </ul>
           </div>
 
@@ -191,10 +186,6 @@ export default function Footer() {
 
           <div className="flex items-center space-x-4 text-[11px]">
             <span>100% Secure Online Checkout &bull; UPI &bull; Cards &bull; COD</span>
-            <span>&bull;</span>
-            <Link href="/admin/login" className="hover:text-[#1C3326] transition-colors underline underline-offset-2 font-medium">
-              Admin Login
-            </Link>
           </div>
         </div>
 

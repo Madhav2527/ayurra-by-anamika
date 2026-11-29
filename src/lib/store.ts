@@ -80,7 +80,15 @@ function loadInitialState() {
       memorySuppliers = JSON.parse(fs.readFileSync(SUPPLIERS_FILE, "utf8"));
     }
     if (fs.existsSync(SETTINGS_FILE)) {
-      memorySettings = JSON.parse(fs.readFileSync(SETTINGS_FILE, "utf8"));
+      const parsed = JSON.parse(fs.readFileSync(SETTINGS_FILE, "utf8"));
+      memorySettings = {
+        ...DEFAULT_PRICING_SETTINGS,
+        ...parsed,
+        activeSale: {
+          ...DEFAULT_PRICING_SETTINGS.activeSale,
+          ...(parsed.activeSale || {}),
+        },
+      };
     }
     if (fs.existsSync(SUBSCRIBERS_FILE)) {
       memorySubscribers = JSON.parse(fs.readFileSync(SUBSCRIBERS_FILE, "utf8"));
@@ -340,7 +348,8 @@ export function saveProductAdmin(productData: Partial<Product> & { name: string;
   // Create new
   const id = `prod-${Date.now()}`;
   const slug = productData.slug || productData.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-  const sku = productData.sku || `PP-${productData.category.substring(0, 2).toUpperCase()}-${Date.now().toString().slice(-4)}`;
+  const sku = productData.sku || `AYU-${productData.category.substring(0, 3).toUpperCase()}-${Date.now().toString().slice(-4)}`;
+  const finalSellingPrice = productData.selling_price ? Number(productData.selling_price) : sellingPrice;
 
   const newProduct: Product = {
     id,
@@ -350,8 +359,8 @@ export function saveProductAdmin(productData: Partial<Product> & { name: string;
     category: productData.category,
     subcategory: productData.subcategory,
     description: productData.description || "",
-    supplier_cost: Number(productData.supplier_cost),
-    selling_price: sellingPrice,
+    supplier_cost: Number(productData.supplier_cost) || 0,
+    selling_price: finalSellingPrice,
     custom_markup: productData.custom_markup,
     stock: productData.stock || 0,
     is_featured: productData.is_featured || false,
@@ -364,14 +373,14 @@ export function saveProductAdmin(productData: Partial<Product> & { name: string;
     images: productData.images || [
       {
         id: `img-${Date.now()}`,
-        image_url: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80",
+        image_url: "/images/products/winter-moisturiser.jpg",
         alt_text: productData.name,
         display_order: 1,
         is_primary: true,
       },
     ],
     variants: productData.variants || [
-      { id: `var-${Date.now()}`, title: "Default Style", sku: `${sku}-DEF`, stock: productData.stock || 0, attributes: {} },
+      { id: `var-${Date.now()}`, title: "Standard Pack", sku: `${sku}-STD`, stock: productData.stock || 0, attributes: {} },
     ],
     created_at: now,
     updated_at: now,
@@ -402,6 +411,19 @@ export function updateDefaultMarkupAdmin(newMarkup: number): { updatedCount: num
 
   saveToFile(PRODUCTS_FILE, memoryProducts);
   return { updatedCount, newMarkup: memorySettings.defaultMarkup };
+}
+
+export function updateStoreSettingsAdmin(newSettings: Partial<PricingSettings>): PricingSettings {
+  memorySettings = {
+    ...memorySettings,
+    ...newSettings,
+    activeSale: {
+      ...memorySettings.activeSale,
+      ...(newSettings.activeSale || {}),
+    },
+  };
+  saveToFile(SETTINGS_FILE, memorySettings);
+  return memorySettings;
 }
 
 export function deleteProductAdmin(id: string): boolean {
