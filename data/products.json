@@ -1,0 +1,1178 @@
+[
+  {
+    "id": "ayu-winter-moisturiser",
+    "sku": "AYU-CRM-01",
+    "name": "Winter Moisturiser",
+    "slug": "winter-moisturiser",
+    "category": "creams",
+    "subcategory": "creams",
+    "description": "Handcrafted by Anamika for dry and winter-stressed skin. Combines pure cold-pressed sweet almond oil, raw shea butter, and delicate eucalyptus and rose floral waters to create a barrier against dry cold winds. Melts into skin without feeling greasy, leaving skin soft, hydrated, and radiant all day long.",
+    "supplier_cost": 150,
+    "selling_price": 249,
+    "custom_markup": 99,
+    "stock": 40,
+    "is_featured": true,
+    "is_bestseller": true,
+    "is_new": true,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-wm-1",
+        "image_url": "/images/products/winter-moisturiser.jpg",
+        "alt_text": "Winter Moisturiser 100g",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-wm-100g",
+        "title": "100g Glass Jar",
+        "sku": "AYU-CRM-01-100G",
+        "stock": 40,
+        "attributes": {
+          "weight": "100g"
+        }
+      }
+    ],
+    "tags": [
+      "creams",
+      "winter moisturiser",
+      "dry skin",
+      "bestseller",
+      "almond oil",
+      "shea butter"
+    ]
+  },
+  {
+    "id": "ayu-ambal-hair-oil",
+    "sku": "AYU-HAIR-01",
+    "name": "Ambal Hair Oil",
+    "slug": "ambal-hair-oil",
+    "category": "hair-care",
+    "subcategory": "hair-care",
+    "description": "Traditional slow-brewed herbal hair treatment prepared according to ancient Ayurvedic kashayam principles. Infused with authentic Ambal root, Bhringraj (King of Hair), fresh wild Amla, and organic cold-pressed coconut oil. Strengthens follicles, reduces hair fall, and prevents premature graying.",
+    "supplier_cost": 120,
+    "selling_price": 199,
+    "custom_markup": 79,
+    "stock": 35,
+    "is_featured": true,
+    "is_bestseller": true,
+    "is_new": true,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-aho-1",
+        "image_url": "/images/products/ambal-hair-oil.jpg",
+        "alt_text": "Ambal Hair Oil 100ml",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-aho-100ml",
+        "title": "100ml Amber Bottle",
+        "sku": "AYU-HAIR-01-100ML",
+        "stock": 35,
+        "attributes": {
+          "volume": "100ml"
+        }
+      }
+    ],
+    "tags": [
+      "hair care",
+      "hair oil",
+      "ambal",
+      "bhringraj",
+      "hair growth",
+      "anti hairfall"
+    ]
+  },
+  {
+    "id": "ayu-amla-reetha-shampoo",
+    "sku": "AYU-HAIR-02",
+    "name": "Amla Reetha Hibiscus Shampoo",
+    "slug": "amla-reetha-hibiscus-shampoo",
+    "category": "hair-care",
+    "subcategory": "hair-care",
+    "description": "Pure sulfate-free (SLS/SLES-free) and paraben-free cleansing shampoo. Utilizes the natural saponins of organic Reetha (Soapnut) and Shikakai to gently cleanse while preserving scalp lipids. Fresh Hibiscus petals and wild Amla provide intense conditioning and root strength.",
+    "supplier_cost": 120,
+    "selling_price": 199,
+    "custom_markup": 79,
+    "stock": 30,
+    "is_featured": true,
+    "is_bestseller": true,
+    "is_new": true,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-arhs-1",
+        "image_url": "/images/products/amla-reetha-hibiscus-shampoo.jpg",
+        "alt_text": "Amla Reetha Hibiscus Shampoo 200ml",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-arhs-200ml",
+        "title": "200ml Bottle",
+        "sku": "AYU-HAIR-02-200ML",
+        "stock": 30,
+        "attributes": {
+          "volume": "200ml"
+        }
+      }
+    ],
+    "tags": [
+      "hair care",
+      "shampoo",
+      "sulfate free",
+      "amla",
+      "reetha",
+      "hibiscus"
+    ]
+  },
+  {
+    "id": "ayu-beetroot-glow-soap",
+    "sku": "AYU-SOAP-01",
+    "name": "Beetroot Glow Soap",
+    "slug": "beetroot-glow-soap",
+    "category": "soaps",
+    "subcategory": "soaps",
+    "description": "Handcrafted cold-process soap bar infused with freshly extracted organic beetroot juice and skin-loving botanical butters. Betalains and natural vitamin C brighten dull skin, even out tone, and bestow an enviable natural pinkish flush. Cured naturally over 4 weeks.",
+    "supplier_cost": 90,
+    "selling_price": 149,
+    "custom_markup": 59,
+    "stock": 50,
+    "is_featured": true,
+    "is_bestseller": true,
+    "is_new": true,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-bgs-1",
+        "image_url": "/images/products/beetroot-glow-soap.jpg",
+        "alt_text": "Beetroot Glow Soap 100g",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-bgs-100g",
+        "title": "100g Artisan Bar",
+        "sku": "AYU-SOAP-01-100G",
+        "stock": 50,
+        "attributes": {
+          "weight": "100g"
+        }
+      }
+    ],
+    "tags": [
+      "handmade soaps",
+      "cold process",
+      "beetroot",
+      "rosy glow",
+      "antioxidants"
+    ]
+  },
+  {
+    "id": "ayu-papaya-glow-soap",
+    "sku": "AYU-SOAP-02",
+    "name": "Papaya Glow Soap",
+    "slug": "papaya-glow-soap",
+    "category": "soaps",
+    "subcategory": "soaps",
+    "description": "Natural enzyme-rich handcrafted papaya soap. Harnessing fresh ripe Papaya pulp and active Papain enzymes to dissolve dead surface skin cells, fade sun tans, and reduce blemishes for a luminous, clear complexion.",
+    "supplier_cost": 90,
+    "selling_price": 149,
+    "custom_markup": 59,
+    "stock": 45,
+    "is_featured": true,
+    "is_bestseller": true,
+    "is_new": true,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-pgs-1",
+        "image_url": "/images/products/papaya-glow-soap.jpg",
+        "alt_text": "Papaya Glow Soap 100g",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-pgs-100g",
+        "title": "100g Artisan Bar",
+        "sku": "AYU-SOAP-02-100G",
+        "stock": 45,
+        "attributes": {
+          "weight": "100g"
+        }
+      }
+    ],
+    "tags": [
+      "handmade soaps",
+      "papaya",
+      "tan removal",
+      "exfoliation",
+      "glow"
+    ]
+  },
+  {
+    "id": "ayu-multani-mitti-soap",
+    "sku": "AYU-SOAP-03",
+    "name": "Multani Mitti Soap",
+    "slug": "multani-mitti-soap",
+    "category": "soaps",
+    "subcategory": "soaps",
+    "description": "Authentic Fuller Earth (Multani Mitti) soap blended with soothing sandalwood and antibacterial neem. Draws out deep impurities and excess sebum from pores, soothing active acne without drying the skin.",
+    "supplier_cost": 90,
+    "selling_price": 149,
+    "custom_markup": 59,
+    "stock": 40,
+    "is_featured": true,
+    "is_bestseller": false,
+    "is_new": true,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-mms-1",
+        "image_url": "/images/products/multani-mitti-soap.jpg",
+        "alt_text": "Multani Mitti Soap 100g",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-mms-100g",
+        "title": "100g Artisan Bar",
+        "sku": "AYU-SOAP-03-100G",
+        "stock": 40,
+        "attributes": {
+          "weight": "100g"
+        }
+      }
+    ],
+    "tags": [
+      "handmade soaps",
+      "multani mitti",
+      "clay detox",
+      "acne",
+      "oily skin"
+    ]
+  },
+  {
+    "id": "ayu-turmeric-haldi-soap",
+    "sku": "AYU-SOAP-04",
+    "name": "Turmeric Haldi Soap",
+    "slug": "turmeric-haldi-soap",
+    "category": "soaps",
+    "subcategory": "soaps",
+    "description": "Golden therapeutic therapy soap packed with wild Kasturi Manjal and pure cold-pressed coconut oil. Imparts ancient celebratory bridal radiance, eliminates blemish bacteria, and heals skin abrasions.",
+    "supplier_cost": 90,
+    "selling_price": 149,
+    "custom_markup": 59,
+    "stock": 45,
+    "is_featured": true,
+    "is_bestseller": true,
+    "is_new": true,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-ths-1",
+        "image_url": "/images/products/turmeric-haldi-soap.jpg",
+        "alt_text": "Turmeric Haldi Soap 100g",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-ths-100g",
+        "title": "100g Artisan Bar",
+        "sku": "AYU-SOAP-04-100G",
+        "stock": 45,
+        "attributes": {
+          "weight": "100g"
+        }
+      }
+    ],
+    "tags": [
+      "handmade soaps",
+      "turmeric",
+      "haldi",
+      "bridal glow",
+      "antibacterial"
+    ]
+  },
+  {
+    "id": "ayu-rice-milk-soap",
+    "sku": "AYU-SOAP-05",
+    "name": "Rice Milk Soap",
+    "slug": "rice-milk-soap",
+    "category": "soaps",
+    "subcategory": "soaps",
+    "description": "Ultra-gentle artisanal soap crafted with freshly extracted organic heritage rice milk and natural plant glycerin. Rich in ferulic acid and ceramides to deeply hydrate, calm redness, and soothe sensitive skin.",
+    "supplier_cost": 90,
+    "selling_price": 149,
+    "custom_markup": 59,
+    "stock": 40,
+    "is_featured": true,
+    "is_bestseller": true,
+    "is_new": true,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-rms-1",
+        "image_url": "/images/products/rice-milk-soap.jpg",
+        "alt_text": "Rice Milk Soap 100g",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-rms-100g",
+        "title": "100g Artisan Bar",
+        "sku": "AYU-SOAP-05-100G",
+        "stock": 40,
+        "attributes": {
+          "weight": "100g"
+        }
+      }
+    ],
+    "tags": [
+      "handmade soaps",
+      "rice milk",
+      "sensitive skin",
+      "hydrating",
+      "gentle"
+    ]
+  },
+  {
+    "id": "ayu-manjistha-soap",
+    "sku": "AYU-SOAP-06",
+    "name": "Manjistha Clarifying Soap",
+    "slug": "manjistha-clarifying-soap",
+    "category": "soaps",
+    "subcategory": "soaps",
+    "description": "Handmade bar infused with purified Himalayan Indian Madder (Manjistha). Known for detoxifying lymphatic circulation, clarifying skin pigmentation, and soothing inflammatory skin conditions.",
+    "supplier_cost": 90,
+    "selling_price": 149,
+    "custom_markup": 59,
+    "stock": 30,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_new": false,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-ms-1",
+        "image_url": "/images/products/manjistha-night-cream.jpg",
+        "alt_text": "Manjistha Clarifying Soap 100g",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-ms-100g",
+        "title": "100g Artisan Bar",
+        "sku": "AYU-SOAP-06-100G",
+        "stock": 30,
+        "attributes": {
+          "weight": "100g"
+        }
+      }
+    ],
+    "tags": [
+      "handmade soaps",
+      "manjistha",
+      "clarifying",
+      "blemishes"
+    ]
+  },
+  {
+    "id": "ayu-neem-tulsi-soap",
+    "sku": "AYU-SOAP-07",
+    "name": "Neem Tulsi Soap",
+    "slug": "neem-tulsi-soap",
+    "category": "soaps",
+    "subcategory": "soaps",
+    "description": "Time-honored Ayurvedic antibacterial cleanser made with freshly crushed organic Neem leaves, Krishna Tulsi, and pure coconut oil. Soothes prickly heat, back acne, and environmental itchiness.",
+    "supplier_cost": 90,
+    "selling_price": 149,
+    "custom_markup": 59,
+    "stock": 35,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_new": false,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-nts-1",
+        "image_url": "/images/products/neem-tulsi-soap.jpg",
+        "alt_text": "Neem Tulsi Soap 100g",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-nts-100g",
+        "title": "100g Artisan Bar",
+        "sku": "AYU-SOAP-07-100G",
+        "stock": 35,
+        "attributes": {
+          "weight": "100g"
+        }
+      }
+    ],
+    "tags": [
+      "handmade soaps",
+      "neem",
+      "tulsi",
+      "antibacterial",
+      "purifying"
+    ]
+  },
+  {
+    "id": "ayu-aloe-vera-soap",
+    "sku": "AYU-SOAP-08",
+    "name": "Aloe Vera Soap",
+    "slug": "aloe-vera-soap",
+    "category": "soaps",
+    "subcategory": "soaps",
+    "description": "Enriched with 50% freshly harvested Aloe Vera gel and extra-virgin olive oil. Nourishes dry and sunburned skin with calming moisture and amino acids.",
+    "supplier_cost": 90,
+    "selling_price": 149,
+    "custom_markup": 59,
+    "stock": 35,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_new": false,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-avs-1",
+        "image_url": "/images/products/aloe-vera-soap.jpg",
+        "alt_text": "Aloe Vera Soap 100g",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-avs-100g",
+        "title": "100g Artisan Bar",
+        "sku": "AYU-SOAP-08-100G",
+        "stock": 35,
+        "attributes": {
+          "weight": "100g"
+        }
+      }
+    ],
+    "tags": [
+      "handmade soaps",
+      "aloe vera",
+      "moisture",
+      "cooling"
+    ]
+  },
+  {
+    "id": "ayu-tan-removing-soap",
+    "sku": "AYU-SOAP-09",
+    "name": "Tan Removing Soap",
+    "slug": "tan-removing-soap",
+    "category": "soaps",
+    "subcategory": "soaps",
+    "description": "Herbal de-tanning soap formulated with tomato fruit extract, wild turmeric, and sandalwood. Gradually reverses dark tanning on arms, neck, and face.",
+    "supplier_cost": 90,
+    "selling_price": 149,
+    "custom_markup": 59,
+    "stock": 30,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_new": false,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-trs-1",
+        "image_url": "/images/products/tan-removing-soap.jpg",
+        "alt_text": "Tan Removing Soap 100g",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-trs-100g",
+        "title": "100g Artisan Bar",
+        "sku": "AYU-SOAP-09-100G",
+        "stock": 30,
+        "attributes": {
+          "weight": "100g"
+        }
+      }
+    ],
+    "tags": [
+      "handmade soaps",
+      "tan removal",
+      "de-tan",
+      "brightening"
+    ]
+  },
+  {
+    "id": "ayu-skin-repair-kit",
+    "sku": "AYU-CMB-01",
+    "name": "Skin Repair Kit (Day + Night Combo)",
+    "slug": "skin-repair-kit-combo",
+    "category": "combo-offers",
+    "subcategory": "combo-offers",
+    "description": "The complete 24-hour Ayurvedic skin transformation kit. Includes Day Repair Cream (50g) to protect your skin during daylight, plus Night Repair Cream (50g) to accelerate cellular regeneration while you sleep. Includes a complimentary artisan trial soap bar. Saves \u20b999!",
+    "supplier_cost": 380,
+    "selling_price": 599,
+    "custom_markup": 219,
+    "stock": 25,
+    "is_featured": true,
+    "is_bestseller": true,
+    "is_new": true,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-srk-1",
+        "image_url": "/images/products/skin-repair-kit-combo.jpg",
+        "alt_text": "Skin Repair Kit Day + Night Combo",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-srk-combo",
+        "title": "Complete 2x50g Kit + Free Soap",
+        "sku": "AYU-CMB-01-KIT",
+        "stock": 25,
+        "attributes": {
+          "bundle": "2 Creams + Free Soap"
+        }
+      }
+    ],
+    "tags": [
+      "combo offers",
+      "skin repair kit",
+      "day cream",
+      "night cream",
+      "best value"
+    ]
+  },
+  {
+    "id": "ayu-manjistha-night-cream",
+    "sku": "AYU-CRM-02",
+    "name": "Manjistha Night Cream",
+    "slug": "manjistha-night-cream",
+    "category": "creams",
+    "subcategory": "creams",
+    "description": "Formulated with revered Himalayan Manjistha (Rubia cordifolia) and saffron to purify the skin overnight, lighten hyperpigmentation, even skin tone, and restore elasticity.",
+    "supplier_cost": 180,
+    "selling_price": 299,
+    "custom_markup": 119,
+    "stock": 25,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_new": false,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-mnc-1",
+        "image_url": "/images/products/manjistha-night-cream.jpg",
+        "alt_text": "Manjistha Night Cream 50g",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-mnc-50g",
+        "title": "50g Jar",
+        "sku": "AYU-CRM-02-50G",
+        "stock": 25,
+        "attributes": {
+          "weight": "50g"
+        }
+      }
+    ],
+    "tags": [
+      "creams",
+      "night cream",
+      "manjistha",
+      "pigmentation"
+    ]
+  },
+  {
+    "id": "ayu-day-repair-cream",
+    "sku": "AYU-CRM-03",
+    "name": "Day Repair Cream",
+    "slug": "day-repair-cream",
+    "category": "creams",
+    "subcategory": "creams",
+    "description": "Lightweight daytime barrier defense moisturizer. Protects against urban pollution and sun stress while maintaining non-greasy all-day hydration with green tea and gotu kola.",
+    "supplier_cost": 180,
+    "selling_price": 299,
+    "custom_markup": 119,
+    "stock": 30,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_new": false,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-drc-1",
+        "image_url": "/images/products/day-repair-cream.jpg",
+        "alt_text": "Day Repair Cream 50g",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-drc-50g",
+        "title": "50g Jar",
+        "sku": "AYU-CRM-03-50G",
+        "stock": 30,
+        "attributes": {
+          "weight": "50g"
+        }
+      }
+    ],
+    "tags": [
+      "creams",
+      "day cream",
+      "repair",
+      "hydration"
+    ]
+  },
+  {
+    "id": "ayu-night-repair-cream",
+    "sku": "AYU-CRM-04",
+    "name": "Night Repair Cream",
+    "slug": "night-repair-cream",
+    "category": "creams",
+    "subcategory": "creams",
+    "description": "Concentrated restorative overnight balm infused with saffron, almond oil, and ashwagandha peptides to rebuild the moisture barrier and firm skin while you sleep.",
+    "supplier_cost": 180,
+    "selling_price": 299,
+    "custom_markup": 119,
+    "stock": 30,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_new": false,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-nrc-1",
+        "image_url": "/images/products/night-repair-cream.jpg",
+        "alt_text": "Night Repair Cream 50g",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-nrc-50g",
+        "title": "50g Jar",
+        "sku": "AYU-CRM-04-50G",
+        "stock": 30,
+        "attributes": {
+          "weight": "50g"
+        }
+      }
+    ],
+    "tags": [
+      "creams",
+      "night cream",
+      "cellular repair",
+      "saffron"
+    ]
+  },
+  {
+    "id": "ayu-wrinkle-cream",
+    "sku": "AYU-CRM-05",
+    "name": "Wrinkle Defense Cream",
+    "slug": "wrinkle-defense-cream",
+    "category": "creams",
+    "subcategory": "creams",
+    "description": "Age-defying botanical formula with natural retinoid alternative Bakuchiol seed oil, Brahmi, and Shatavari to visibly smooth fine lines and firm delicate facial contours.",
+    "supplier_cost": 210,
+    "selling_price": 349,
+    "custom_markup": 139,
+    "stock": 20,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_new": false,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-wc-1",
+        "image_url": "/images/products/wrinkle-cream.jpg",
+        "alt_text": "Wrinkle Defense Cream 50g",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-wc-50g",
+        "title": "50g Jar",
+        "sku": "AYU-CRM-05-50G",
+        "stock": 20,
+        "attributes": {
+          "weight": "50g"
+        }
+      }
+    ],
+    "tags": [
+      "creams",
+      "anti-aging",
+      "wrinkle cream",
+      "bakuchiol"
+    ]
+  },
+  {
+    "id": "ayu-hair-pack-18-herbs",
+    "sku": "AYU-HAIR-03",
+    "name": "Hair Pack with 18 Herbs",
+    "slug": "hair-pack-18-herbs",
+    "category": "hair-care",
+    "subcategory": "hair-care",
+    "description": "Secret Ayurvedic mask recipe stone-ground from 18 hand-selected wild herbs including Bhringraj, Brahmi, Methi, Curry Leaves, and Hibiscus. Deeply conditions roots, eliminates dandruff, and arrests fall.",
+    "supplier_cost": 150,
+    "selling_price": 250,
+    "custom_markup": 100,
+    "stock": 25,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_new": false,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-hp18-1",
+        "image_url": "/images/products/hair-pack-18-herbs.jpg",
+        "alt_text": "Hair Pack with 18 Herbs 100g",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-hp18-100g",
+        "title": "100g Pouch",
+        "sku": "AYU-HAIR-03-100G",
+        "stock": 25,
+        "attributes": {
+          "weight": "100g"
+        }
+      }
+    ],
+    "tags": [
+      "hair care",
+      "hair pack",
+      "18 herbs",
+      "dandruff",
+      "root strengthening"
+    ]
+  },
+  {
+    "id": "ayu-ubtan-14-herbs",
+    "sku": "AYU-UBT-01",
+    "name": "Ubtan with 14 Herbs",
+    "slug": "ubtan-with-14-herbs",
+    "category": "ubtan-packs",
+    "subcategory": "ubtan-packs",
+    "description": "Classic royal Ayurvedic ubtan scrub blend of 14 wild herbs, sandalwood, chickpea flour, and turmeric for bridal radiance, tan removal, and baby-soft skin.",
+    "supplier_cost": 120,
+    "selling_price": 199,
+    "custom_markup": 79,
+    "stock": 30,
+    "is_featured": false,
+    "is_bestseller": true,
+    "is_new": false,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-ub14-1",
+        "image_url": "/images/products/ubtan-14-herbs.jpg",
+        "alt_text": "Ubtan with 14 Herbs 100g",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-ub14-100g",
+        "title": "100g Pouch",
+        "sku": "AYU-UBT-01-100G",
+        "stock": 30,
+        "attributes": {
+          "weight": "100g"
+        }
+      }
+    ],
+    "tags": [
+      "ubtan",
+      "14 herbs",
+      "bridal glow",
+      "body scrub",
+      "tan removal"
+    ]
+  },
+  {
+    "id": "ayu-rose-lip-balm",
+    "sku": "AYU-LIP-01",
+    "name": "Rose Lip Balm",
+    "slug": "rose-lip-balm",
+    "category": "lip-care",
+    "subcategory": "lip-care",
+    "description": "Infused with therapeutic Damascus rose essential oil, organic beeswax, and cold-pressed sweet almond oil to heal chapped, peeling lips without petroleum jelly.",
+    "supplier_cost": 60,
+    "selling_price": 99,
+    "custom_markup": 39,
+    "stock": 50,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_new": false,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-rlb-1",
+        "image_url": "/images/products/rose-lip-balm.jpg",
+        "alt_text": "Rose Lip Balm 8g",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-rlb-8g",
+        "title": "8g Pot",
+        "sku": "AYU-LIP-01-8G",
+        "stock": 50,
+        "attributes": {
+          "weight": "8g"
+        }
+      }
+    ],
+    "tags": [
+      "lip care",
+      "rose",
+      "lip balm",
+      "beeswax"
+    ]
+  },
+  {
+    "id": "ayu-beetroot-lip-balm",
+    "sku": "AYU-LIP-02",
+    "name": "Beetroot Lip Balm",
+    "slug": "beetroot-lip-balm",
+    "category": "lip-care",
+    "subcategory": "lip-care",
+    "description": "Naturally tinted moisturizing lip butter prepared with cocoa butter and organic beetroot juice. Bestows a sheer healthy ruby tint with zero chemical coal-tar dyes.",
+    "supplier_cost": 60,
+    "selling_price": 99,
+    "custom_markup": 39,
+    "stock": 50,
+    "is_featured": false,
+    "is_bestseller": true,
+    "is_new": false,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-blb-1",
+        "image_url": "/images/products/beetroot-lip-balm.jpg",
+        "alt_text": "Beetroot Lip Balm 8g",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-blb-8g",
+        "title": "8g Pot",
+        "sku": "AYU-LIP-02-8G",
+        "stock": 50,
+        "attributes": {
+          "weight": "8g"
+        }
+      }
+    ],
+    "tags": [
+      "lip care",
+      "beetroot",
+      "tinted lip balm",
+      "cocoa butter"
+    ]
+  },
+  {
+    "id": "ayu-papaya-face-wash",
+    "sku": "AYU-FW-01",
+    "name": "Papaya Face Wash",
+    "slug": "papaya-face-wash",
+    "category": "face-wash",
+    "subcategory": "face-wash",
+    "description": "Enzyme-rich fruit wash that gently dissolves dead epidermal cells and clears sun dullness with fresh papaya pulp and aloe vera.",
+    "supplier_cost": 120,
+    "selling_price": 199,
+    "custom_markup": 79,
+    "stock": 35,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_new": false,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-pfw-1",
+        "image_url": "/images/products/papaya-face-wash.jpg",
+        "alt_text": "Papaya Face Wash 100ml",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-pfw-100ml",
+        "title": "100ml Bottle",
+        "sku": "AYU-FW-01-100ML",
+        "stock": 35,
+        "attributes": {
+          "volume": "100ml"
+        }
+      }
+    ],
+    "tags": [
+      "face wash",
+      "papaya",
+      "brightening",
+      "enzyme cleanser"
+    ]
+  },
+  {
+    "id": "ayu-rose-face-wash",
+    "sku": "AYU-FW-02",
+    "name": "Rose Face Wash",
+    "slug": "rose-face-wash",
+    "category": "face-wash",
+    "subcategory": "face-wash",
+    "description": "Steam-distilled Damask rose petal cleanser that balances skin pH, tightens enlarged pores, and leaves complexion soft and calm.",
+    "supplier_cost": 120,
+    "selling_price": 199,
+    "custom_markup": 79,
+    "stock": 35,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_new": false,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-rfw-1",
+        "image_url": "/images/products/rose-face-wash.jpg",
+        "alt_text": "Rose Face Wash 100ml",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-rfw-100ml",
+        "title": "100ml Bottle",
+        "sku": "AYU-FW-02-100ML",
+        "stock": 35,
+        "attributes": {
+          "volume": "100ml"
+        }
+      }
+    ],
+    "tags": [
+      "face wash",
+      "rose",
+      "pore refining",
+      "pH balance"
+    ]
+  },
+  {
+    "id": "ayu-neem-face-wash",
+    "sku": "AYU-FW-03",
+    "name": "Neem Face Wash",
+    "slug": "neem-face-wash",
+    "category": "face-wash",
+    "subcategory": "face-wash",
+    "description": "Antibacterial cleanser with organic neem and tea tree oil to clear acne-causing bacteria, control excess T-zone sebum, and soothe breakouts.",
+    "supplier_cost": 120,
+    "selling_price": 199,
+    "custom_markup": 79,
+    "stock": 40,
+    "is_featured": false,
+    "is_bestseller": true,
+    "is_new": false,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-nfw-1",
+        "image_url": "/images/products/neem-face-wash.jpg",
+        "alt_text": "Neem Face Wash 100ml",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-nfw-100ml",
+        "title": "100ml Bottle",
+        "sku": "AYU-FW-03-100ML",
+        "stock": 40,
+        "attributes": {
+          "volume": "100ml"
+        }
+      }
+    ],
+    "tags": [
+      "face wash",
+      "neem",
+      "anti-acne",
+      "purifying"
+    ]
+  },
+  {
+    "id": "ayu-aloe-vera-face-wash",
+    "sku": "AYU-FW-04",
+    "name": "Aloe Vera Face Wash",
+    "slug": "aloe-vera-face-wash",
+    "category": "face-wash",
+    "subcategory": "face-wash",
+    "description": "Pure cooling inner-leaf Aloe Vera gel wash for sensitive or sun-exposed skin. Delivers moisture without tightness or irritation.",
+    "supplier_cost": 120,
+    "selling_price": 199,
+    "custom_markup": 79,
+    "stock": 30,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_new": false,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-avfw-1",
+        "image_url": "/images/products/aloe-vera-face-wash.jpg",
+        "alt_text": "Aloe Vera Face Wash 100ml",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-avfw-100ml",
+        "title": "100ml Bottle",
+        "sku": "AYU-FW-04-100ML",
+        "stock": 30,
+        "attributes": {
+          "volume": "100ml"
+        }
+      }
+    ],
+    "tags": [
+      "face wash",
+      "aloe vera",
+      "soothing",
+      "cooling"
+    ]
+  },
+  {
+    "id": "ayu-orange-face-wash",
+    "sku": "AYU-FW-05",
+    "name": "Orange Face Wash",
+    "slug": "orange-face-wash",
+    "category": "face-wash",
+    "subcategory": "face-wash",
+    "description": "Natural vitamin C citrus wash made with Nagpur orange peel extract to invigorate dull, tired skin and restore morning luminosity.",
+    "supplier_cost": 120,
+    "selling_price": 199,
+    "custom_markup": 79,
+    "stock": 30,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_new": false,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-ofw-1",
+        "image_url": "/images/products/orange-face-wash.jpg",
+        "alt_text": "Orange Face Wash 100ml",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-ofw-100ml",
+        "title": "100ml Bottle",
+        "sku": "AYU-FW-05-100ML",
+        "stock": 30,
+        "attributes": {
+          "volume": "100ml"
+        }
+      }
+    ],
+    "tags": [
+      "face wash",
+      "orange",
+      "vitamin c",
+      "brightening"
+    ]
+  },
+  {
+    "id": "ayu-strawberry-face-wash",
+    "sku": "AYU-FW-06",
+    "name": "Strawberry Face Wash",
+    "slug": "strawberry-face-wash",
+    "category": "face-wash",
+    "subcategory": "face-wash",
+    "description": "Wild strawberry and berry antioxidant face wash that buffs away daily dirt and pollution stress, leaving skin touchably soft.",
+    "supplier_cost": 120,
+    "selling_price": 199,
+    "custom_markup": 79,
+    "stock": 30,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_new": false,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-sfw-1",
+        "image_url": "/images/products/strawberry-face-wash.jpg",
+        "alt_text": "Strawberry Face Wash 100ml",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-sfw-100ml",
+        "title": "100ml Bottle",
+        "sku": "AYU-FW-06-100ML",
+        "stock": 30,
+        "attributes": {
+          "volume": "100ml"
+        }
+      }
+    ],
+    "tags": [
+      "face wash",
+      "strawberry",
+      "antioxidants",
+      "freshness"
+    ]
+  }
+]
