@@ -2,7 +2,19 @@
 
 > **"Handmade With Love • 100% Ayurvedic • Zero Chemical Preservatives"**
 
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FMadhav2527%2Fayurra-by-anamika)
+
 A modern, production-grade full-stack e-commerce web application created for **AYURRA by Anamika**, an artisan Ayurvedic skincare, haircare, and wellness brand founded by Anamika. Built with the **Next.js 15 App Router**, **TypeScript**, **Tailwind CSS**, and **Razorpay** integration, matching the complete architecture of Pearl & Petal (`thepearlpetals.in`).
+
+---
+
+## 🚀 Make It Live (1-Click Deployment)
+
+This repository is pre-configured with `vercel.json` for seamless production deployment:
+
+1. **Go to Vercel:** Open [vercel.com/new](https://vercel.com/new) and log in with GitHub.
+2. **Import Repository:** Select **`Madhav2527/ayurra-by-anamika`**.
+3. **Click Deploy:** Vercel will automatically build and publish your live website (e.g., `ayurra-by-anamika.vercel.app`) with full serverless APIs, Razorpay checkout, and admin dashboard enabled. Every git push to `main` will automatically redeploy the live website.
 
 ---
 
