@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AYURRA by Anamika | 100% Ayurvedic Handcrafted Skincare & Haircare</title>
+  <meta name="description" content="Handcrafted with love by Anamika. 100% pure Ayurvedic skincare and haircare made with authentic botanicals, cold-pressed oils, and zero chemical preservatives.">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ayurra: {
+              primary: '#1C3326',
+              primaryLight: '#2A4C39',
+              gold: '#C5A059',
+              goldDark: '#8C6828',
+              goldLight: '#F4EAD4',
+              bg: '#FAF7F2',
+              surface: '#FFFFFF',
+              surfaceWarm: '#F6EFE9',
+              border: '#E8E2D9',
+              borderGold: '#DFCDB2'
+            }
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-botanical-pattern text-gray-800 antialiased selection:bg-[#C5A059] selection:text-white pb-16 md:pb-0">
+
+  <!-- Toast Container -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Announcement Bar (Top) -->
+  <div class="announcement-bar text-center py-2 px-4 flex items-center justify-center gap-2 text-xs md:text-sm font-medium">
+    <span>✨</span>
+    <span><strong>Grand Launch Special:</strong> Free Pan-India Delivery on orders over ₹499 • Use code <strong>LAUNCH20</strong> for 20% OFF!</span>
+    <span class="hidden md:inline">• 100% Ayurvedic Handmade by Anamika</span>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-ayurra-border transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Mobile Menu Toggle Button -->
+        <div class="flex items-center lg:hidden">
+          <button type="button" 
+                  class="p-2 rounded-lg text-ayurra-primary hover:bg-ayurra-surfaceWarm"
+                  onclick="window.AyurraApp.openDialog('mobile-nav-modal')"
+                  aria-label="Open Navigation Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+
+        <!-- Brand Identity / Logo -->
+        <div class="flex items-center">
+          <a href="#" class="flex items-center gap-3 group">
+            <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-ayurra-gold shadow-sm group-hover:scale-105 transition-transform">
+              <img src="assets/images/logo.jpg" alt="AYURRA by Anamika Logo" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <span class="block font-serif text-2xl md:text-3xl font-bold tracking-tight text-ayurra-primary group-hover:text-ayurra-goldDark transition-colors">
+                AYURRA
+              </span>
+              <span class="block text-[11px] font-medium tracking-widest uppercase text-ayurra-goldDark -mt-1">
+                by Anamika • Handmade With Love
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-700">
+          <a href="#hero" class="hover:text-ayurra-goldDark transition-colors">Home</a>
+          <a href="#products-section" class="hover:text-ayurra-goldDark transition-colors">Remedies</a>
+          <a href="javascript:void(0)" onclick="window.AyurraApp.setCategory('creams')" class="hover:text-ayurra-goldDark transition-colors">Creams</a>
+          <a href="javascript:void(0)" onclick="window.AyurraApp.setCategory('soaps')" class="hover:text-ayurra-goldDark transition-colors">Handmade Soaps</a>
+          <a href="javascript:void(0)" onclick="window.AyurraApp.setCategory('hair')" class="hover:text-ayurra-goldDark transition-colors">Hair Care</a>
+          <a href="#combos-spotlight" class="hover:text-ayurra-goldDark transition-colors text-amber-800 font-semibold">Combo Offers</a>
+          <a href="#about-story" class="hover:text-ayurra-goldDark transition-colors">Our Story</a>
+          <a href="#reviews-section" class="hover:text-ayurra-goldDark transition-colors">Reviews</a>
+        </nav>
+
+        <!-- Right Side Icons & Action -->
+        <div class="flex items-center gap-3">
+          <!-- Search Bar (Desktop) -->
+          <div class="relative hidden sm:block w-48 xl:w-64">
+            <input type="text" 
+                   placeholder="Search herbs, soaps, creams..." 
+                   class="product-search-input w-full pl-9 pr-3 py-1.5 text-xs bg-ayurra-surfaceWarm border border-ayurra-border rounded-full focus:outline-none focus:border-ayurra-gold focus:bg-white transition-all">
+            <svg class="w-4 h-4 text-gray-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+
+          <!-- Wishlist Toggle -->
+          <button type="button" 
+                  class="relative p-2.5 rounded-full text-ayurra-primary hover:bg-ayurra-surfaceWarm transition-colors"
+                  onclick="window.AyurraApp.openDialog('wishlist-drawer')"
+                  aria-label="View Wishlist">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            <span class="wishlist-badge-count hidden absolute top-1 right-1 w-4 h-4 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Cart Drawer Toggle -->
+          <button type="button" 
+                  class="relative p-2.5 rounded-full text-ayurra-primary hover:bg-ayurra-surfaceWarm transition-colors"
+                  onclick="window.AyurraApp.openDialog('cart-drawer')"
+                  aria-label="View Shopping Cart">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            <span class="cart-badge-count hidden absolute top-1 right-1 w-4 h-4 rounded-full bg-ayurra-gold text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Direct WhatsApp Header CTA -->
+          <a href="https://wa.me/919876543210?text=Namaste%20Anamika%20ji!%20I%20would%20like%20to%20order%20from%20AYURRA" 
+             target="_blank" 
+             class="hidden md:inline-flex btn-whatsapp text-xs py-2 px-3.5 shadow-sm">
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.173.086.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.072.043.419-.101.824z"/></svg>
+            <span>WhatsApp Order</span>
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative overflow-hidden py-16 md:py-24 bg-gradient-to-b from-[#FAF7F2] via-[#F6EFE9] to-[#FAF7F2] border-b border-ayurra-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left: Editorial Content -->
+        <div class="lg:col-span-7 flex flex-col items-start">
+          <div class="hero-pill mb-4">
+            <span>✨</span>
+            <span>Grand Launch • Natural & Handcrafted</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-ayurra-primary leading-[1.1] mb-6">
+            Timeless Ayurvedic Radiance, <br>
+            <span class="text-gold-gradient italic">Handmade with Mother’s Love.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-gray-700 leading-relaxed mb-8 max-w-2xl font-light">
+            Formulated in artisanal small batches by <strong>Anamika</strong> using sacred herbs, raw cold-pressed oils, and zero chemical preservatives. Discover pure skincare remedies that honor your skin’s natural rhythm.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-4 mb-10">
+            <a href="#products-section" class="btn-primary py-3.5 px-8 text-sm">
+              <span>Explore All 26 Remedies</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            
+            <button type="button" 
+                    onclick="window.AyurraApp.openFlyerModal('launch')"
+                    class="btn-outline py-3 px-6 text-sm flex items-center gap-2">
+              <svg class="w-4 h-4 text-ayurra-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <span>View Launch Flyer</span>
+            </button>
+
+            <button type="button" 
+                    onclick="window.AyurraApp.openFlyerModal('menu')"
+                    class="text-xs text-ayurra-goldDark hover:underline font-semibold flex items-center gap-1">
+              <span>View Price Menu Card</span> →
+            </button>
+          </div>
+
+          <!-- Trust Badges Bar -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full pt-8 border-t border-ayurra-border">
+            <div class="flex items-center gap-2.5">
+              <span class="text-2xl">🌿</span>
+              <div>
+                <span class="block text-xs font-bold text-ayurra-primary">100% Ayurvedic</span>
+                <span class="block text-[11px] text-gray-500">Pure Botanical Herbs</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="text-2xl">🧪</span>
+              <div>
+                <span class="block text-xs font-bold text-ayurra-primary">No Chemicals</span>
+                <span class="block text-[11px] text-gray-500">Zero Parabens/SLS</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="text-2xl">🌸</span>
+              <div>
+                <span class="block text-xs font-bold text-ayurra-primary">Handcrafted</span>
+                <span class="block text-[11px] text-gray-500">Small Batch Fresh</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="text-2xl">🚚</span>
+              <div>
+                <span class="block text-xs font-bold text-ayurra-primary">Free Delivery</span>
+                <span class="block text-[11px] text-gray-500">On Orders Over ₹499</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: Visual Showcase Collage -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative mx-auto max-w-md lg:max-w-none">
+            <!-- Decorative Gold Frame -->
+            <div class="absolute -inset-3 rounded-3xl border-2 border-dashed border-ayurra-gold/40 transform rotate-1"></div>
+            
+            <!-- Main Hero Card -->
+            <div class="relative bg-white rounded-2xl shadow-xl overflow-hidden border border-ayurra-borderGold">
+              <div class="relative aspect-4/3 bg-[#F4EFEA]">
+                <img src="assets/images/winter-moisturiser.jpg" alt="AYURRA Winter Moisturiser" class="w-full h-full object-cover">
+                <div class="absolute top-4 left-4 bg-ayurra-primary text-[#F7EBD6] text-xs font-semibold px-3 py-1 rounded-full shadow-md">
+                  ★ Launch Star: Winter Moisturiser
+                </div>
+                <div class="absolute bottom-4 right-4 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-md border border-ayurra-borderGold">
+                  <span class="font-serif font-bold text-ayurra-primary text-base">₹249</span>
+                  <span class="text-xs text-gray-500">/ 100g</span>
+                </div>
+              </div>
+
+              <!-- Mini Gallery Carousel Grid of 3 launches -->
+              <div class="p-4 grid grid-cols-3 gap-3 bg-ayurra-surfaceWarm border-t border-ayurra-border">
+                <div class="cursor-pointer group text-center" onclick="window.AyurraApp.openProductModal('beetroot-glow-soap')">
+                  <div class="aspect-square rounded-xl overflow-hidden mb-1 border border-ayurra-borderGold group-hover:border-ayurra-gold transition-all">
+                    <img src="assets/images/beetroot-glow-soap.jpg" alt="Beetroot Glow Soap" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                  </div>
+                  <span class="block text-[11px] font-semibold text-ayurra-primary truncate">Beetroot Soap</span>
+                  <span class="block text-[10px] text-[#8C6828] font-bold">₹149</span>
+                </div>
+
+                <div class="cursor-pointer group text-center" onclick="window.AyurraApp.openProductModal('ambal-hair-oil')">
+                  <div class="aspect-square rounded-xl overflow-hidden mb-1 border border-ayurra-borderGold group-hover:border-ayurra-gold transition-all">
+                    <img src="assets/images/ambal-hair-oil.jpg" alt="Ambal Hair Oil" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                  </div>
+                  <span class="block text-[11px] font-semibold text-ayurra-primary truncate">Ambal Hair Oil</span>
+                  <span class="block text-[10px] text-[#8C6828] font-bold">₹199</span>
+                </div>
+
+                <div class="cursor-pointer group text-center" onclick="window.AyurraApp.openProductModal('papaya-glow-soap')">
+                  <div class="aspect-square rounded-xl overflow-hidden mb-1 border border-ayurra-borderGold group-hover:border-ayurra-gold transition-all">
+                    <img src="assets/images/papaya-glow-soap.jpg" alt="Papaya Glow Soap" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                  </div>
+                  <span class="block text-[11px] font-semibold text-ayurra-primary truncate">Papaya Soap</span>
+                  <span class="block text-[10px] text-[#8C6828] font-bold">₹149</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Badge -->
+            <div class="absolute -bottom-6 -left-6 bg-white p-3.5 rounded-2xl shadow-lg border border-ayurra-borderGold flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-green-100 text-green-700 flex items-center justify-center font-bold text-lg">
+                ✓
+              </div>
+              <div class="text-xs">
+                <span class="block font-bold text-ayurra-primary">Pure Handcrafted Batches</span>
+                <span class="block text-gray-500">Direct From Anamika</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- November 27 Launch Spotlight Showcase -->
+  <section class="py-12 bg-white border-b border-ayurra-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8">
+        <div>
+          <span class="text-xs uppercase font-bold tracking-widest text-ayurra-goldDark">New Launches</span>
+          <h2 class="font-serif text-3xl md:text-4xl font-bold text-ayurra-primary mt-1">
+            Handcrafted Launch Highlights
+          </h2>
+          <p class="text-sm text-gray-600 mt-1">
+            Featuring our newly unveiled 27 November collection with genuine small-batch artisanal photography.
+          </p>
+        </div>
+        <div class="mt-4 md:mt-0 flex gap-2">
+          <button type="button" 
+                  class="btn-outline text-xs py-2 px-4"
+                  onclick="window.AyurraApp.openFlyerModal('launch')">
+            <span>View Full Launch Flyer</span> 🔍
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Launch Grid (8 flagship items from Mom's poster) -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+        <!-- 1. Winter Moisturiser -->
+        <div class="product-card group cursor-pointer" onclick="window.AyurraApp.openProductModal('winter-moisturiser')">
+          <div class="product-image-container">
+            <img src="assets/images/winter-moisturiser.jpg" alt="Winter Moisturiser" />
+            <span class="absolute top-2 left-2 bg-[#1C3326] text-[#F7EBD6] text-[10px] font-semibold px-2 py-0.5 rounded-full">Bestseller</span>
+          </div>
+          <div class="p-3.5 flex flex-col flex-grow">
+            <span class="text-[10px] uppercase font-bold text-ayurra-goldDark">Creams & Moisturiser</span>
+            <h4 class="font-serif font-bold text-base text-ayurra-primary group-hover:text-ayurra-goldDark transition-colors">Winter Moisturiser</h4>
+            <div class="text-xs text-gray-500 mb-2">100g • Deep Hydration</div>
+            <div class="mt-auto flex items-center justify-between">
+              <span class="text-base font-bold text-ayurra-primary">₹249</span>
+              <button type="button" class="text-xs bg-ayurra-primary text-white px-2.5 py-1 rounded-full" onclick="event.stopPropagation(); window.AyurraApp.addToCart('winter-moisturiser', 1);">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Ambal Hair Oil -->
+        <div class="product-card group cursor-pointer" onclick="window.AyurraApp.openProductModal('ambal-hair-oil')">
+          <div class="product-image-container">
+            <img src="assets/images/ambal-hair-oil.jpg" alt="Ambal Hair Oil" />
+            <span class="absolute top-2 left-2 bg-[#C5A059] text-white text-[10px] font-semibold px-2 py-0.5 rounded-full">Hair Growth</span>
+          </div>
+          <div class="p-3.5 flex flex-col flex-grow">
+            <span class="text-[10px] uppercase font-bold text-ayurra-goldDark">Hair Care</span>
+            <h4 class="font-serif font-bold text-base text-ayurra-primary group-hover:text-ayurra-goldDark transition-colors">Ambal Hair Oil</h4>
+            <div class="text-xs text-gray-500 mb-2">100ml • Root Strengthener</div>
+            <div class="mt-auto flex items-center justify-between">
+              <span class="text-base font-bold text-ayurra-primary">₹199</span>
+              <button type="button" class="text-xs bg-ayurra-primary text-white px-2.5 py-1 rounded-full" onclick="event.stopPropagation(); window.AyurraApp.addToCart('ambal-hair-oil', 1);">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Amla Reetha Shampoo -->
+        <div class="product-card group cursor-pointer" onclick="window.AyurraApp.openProductModal('amla-reetha-hibiscus-shampoo')">
+          <div class="product-image-container">
+            <img src="assets/images/amla-reetha-hibiscus-shampoo.jpg" alt="Amla Reetha Hibiscus Shampoo" />
+            <span class="absolute top-2 left-2 bg-[#1C3326] text-[#F7EBD6] text-[10px] font-semibold px-2 py-0.5 rounded-full">Sulfate Free</span>
+          </div>
+          <div class="p-3.5 flex flex-col flex-grow">
+            <span class="text-[10px] uppercase font-bold text-ayurra-goldDark">Hair Care</span>
+            <h4 class="font-serif font-bold text-base text-ayurra-primary group-hover:text-ayurra-goldDark transition-colors">Amla Reetha Shampoo</h4>
+            <div class="text-xs text-gray-500 mb-2">200ml • Natural Lather</div>
+            <div class="mt-auto flex items-center justify-between">
+              <span class="text-base font-bold text-ayurra-primary">₹199</span>
+              <button type="button" class="text-xs bg-ayurra-primary text-white px-2.5 py-1 rounded-full" onclick="event.stopPropagation(); window.AyurraApp.addToCart('amla-reetha-hibiscus-shampoo', 1);">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Beetroot Glow Soap -->
+        <div class="product-card group cursor-pointer" onclick="window.AyurraApp.openProductModal('beetroot-glow-soap')">
+          <div class="product-image-container">
+            <img src="assets/images/beetroot-glow-soap.jpg" alt="Beetroot Glow Soap" />
+            <span class="absolute top-2 left-2 bg-[#A85A48] text-white text-[10px] font-semibold px-2 py-0.5 rounded-full">Rosy Glow</span>
+          </div>
+          <div class="p-3.5 flex flex-col flex-grow">
+            <span class="text-[10px] uppercase font-bold text-ayurra-goldDark">Handmade Soaps</span>
+            <h4 class="font-serif font-bold text-base text-ayurra-primary group-hover:text-ayurra-goldDark transition-colors">Beetroot Glow Soap</h4>
+            <div class="text-xs text-gray-500 mb-2">100g • Cold Process</div>
+            <div class="mt-auto flex items-center justify-between">
+              <span class="text-base font-bold text-ayurra-primary">₹149</span>
+              <button type="button" class="text-xs bg-ayurra-primary text-white px-2.5 py-1 rounded-full" onclick="event.stopPropagation(); window.AyurraApp.addToCart('beetroot-glow-soap', 1);">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Papaya Glow Soap -->
+        <div class="product-card group cursor-pointer" onclick="window.AyurraApp.openProductModal('papaya-glow-soap')">
+          <div class="product-image-container">
+            <img src="assets/images/papaya-glow-soap.jpg" alt="Papaya Glow Soap" />
+            <span class="absolute top-2 left-2 bg-amber-600 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full">Tan Removal</span>
+          </div>
+          <div class="p-3.5 flex flex-col flex-grow">
+            <span class="text-[10px] uppercase font-bold text-ayurra-goldDark">Handmade Soaps</span>
+            <h4 class="font-serif font-bold text-base text-ayurra-primary group-hover:text-ayurra-goldDark transition-colors">Papaya Glow Soap</h4>
+            <div class="text-xs text-gray-500 mb-2">100g • Fruit Enzyme</div>
+            <div class="mt-auto flex items-center justify-between">
+              <span class="text-base font-bold text-ayurra-primary">₹149</span>
+              <button type="button" class="text-xs bg-ayurra-primary text-white px-2.5 py-1 rounded-full" onclick="event.stopPropagation(); window.AyurraApp.addToCart('papaya-glow-soap', 1);">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Multani Mitti Soap -->
+        <div class="product-card group cursor-pointer" onclick="window.AyurraApp.openProductModal('multani-mitti-soap')">
+          <div class="product-image-container">
+            <img src="assets/images/multani-mitti-soap.jpg" alt="Multani Mitti Soap" />
+            <span class="absolute top-2 left-2 bg-[#6E5425] text-white text-[10px] font-semibold px-2 py-0.5 rounded-full">Clay Detox</span>
+          </div>
+          <div class="p-3.5 flex flex-col flex-grow">
+            <span class="text-[10px] uppercase font-bold text-ayurra-goldDark">Handmade Soaps</span>
+            <h4 class="font-serif font-bold text-base text-ayurra-primary group-hover:text-ayurra-goldDark transition-colors">Multani Mitti Soap</h4>
+            <div class="text-xs text-gray-500 mb-2">100g • Pore Cleanser</div>
+            <div class="mt-auto flex items-center justify-between">
+              <span class="text-base font-bold text-ayurra-primary">₹149</span>
+              <button type="button" class="text-xs bg-ayurra-primary text-white px-2.5 py-1 rounded-full" onclick="event.stopPropagation(); window.AyurraApp.addToCart('multani-mitti-soap', 1);">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Turmeric Haldi Soap -->
+        <div class="product-card group cursor-pointer" onclick="window.AyurraApp.openProductModal('turmeric-haldi-soap')">
+          <div class="product-image-container">
+            <img src="assets/images/turmeric-haldi-soap.jpg" alt="Turmeric Haldi Soap" />
+            <span class="absolute top-2 left-2 bg-yellow-600 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full">Bridal Glow</span>
+          </div>
+          <div class="p-3.5 flex flex-col flex-grow">
+            <span class="text-[10px] uppercase font-bold text-ayurra-goldDark">Handmade Soaps</span>
+            <h4 class="font-serif font-bold text-base text-ayurra-primary group-hover:text-ayurra-goldDark transition-colors">Turmeric Haldi Soap</h4>
+            <div class="text-xs text-gray-500 mb-2">100g • Kasturi Manjal</div>
+            <div class="mt-auto flex items-center justify-between">
+              <span class="text-base font-bold text-ayurra-primary">₹149</span>
+              <button type="button" class="text-xs bg-ayurra-primary text-white px-2.5 py-1 rounded-full" onclick="event.stopPropagation(); window.AyurraApp.addToCart('turmeric-haldi-soap', 1);">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Rice Milk Soap -->
+        <div class="product-card group cursor-pointer" onclick="window.AyurraApp.openProductModal('rice-milk-soap')">
+          <div class="product-image-container">
+            <img src="assets/images/rice-milk-soap.jpg" alt="Rice Milk Soap" />
+            <span class="absolute top-2 left-2 bg-emerald-800 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full">Sensitive Skin</span>
+          </div>
+          <div class="p-3.5 flex flex-col flex-grow">
+            <span class="text-[10px] uppercase font-bold text-ayurra-goldDark">Handmade Soaps</span>
+            <h4 class="font-serif font-bold text-base text-ayurra-primary group-hover:text-ayurra-goldDark transition-colors">Rice Milk Soap</h4>
+            <div class="text-xs text-gray-500 mb-2">100g • Creamy Moisture</div>
+            <div class="mt-auto flex items-center justify-between">
+              <span class="text-base font-bold text-ayurra-primary">₹149</span>
+              <button type="button" class="text-xs bg-ayurra-primary text-white px-2.5 py-1 rounded-full" onclick="event.stopPropagation(); window.AyurraApp.addToCart('rice-milk-soap', 1);">+ Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Combo Offer Banner -->
+  <section id="combos-spotlight" class="py-16 bg-[#1C3326] text-white relative overflow-hidden">
+    <!-- Subtle gold floral ornament overlay -->
+    <div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full border border-ayurra-gold/20 pointer-events-none"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 bg-[#C5A059]/20 border border-ayurra-gold px-3.5 py-1 rounded-full text-xs font-semibold text-[#F7EBD6] mb-4">
+            <span>🎁</span>
+            <span>COMBO OFFER OF THE MONTH • SAVE ₹99</span>
+          </div>
+
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#FAF7F2] mb-4">
+            Skin Repair Kit — <span class="italic text-ayurra-gold">Day + Night Combo</span>
+          </h2>
+
+          <p class="text-sm sm:text-base text-gray-300 mb-6 leading-relaxed">
+            The complete 24-hour Ayurvedic skin restoration ritual. Includes <strong>Day Repair Cream (50g)</strong> to shield against environmental pollutants, and <strong>Night Repair Cream (50g)</strong> for deep overnight cellular renewal, plus a complimentary handcrafted artisan soap bar!
+          </p>
+
+          <div class="flex items-baseline gap-4 mb-8">
+            <span class="text-3xl sm:text-4xl font-bold text-ayurra-gold">₹599</span>
+            <span class="text-lg text-gray-400 line-through">₹698</span>
+            <span class="bg-green-600/30 text-green-300 text-xs px-2.5 py-1 rounded-full font-semibold">Limited Launch Offer</span>
+          </div>
+
+          <div class="flex flex-wrap gap-4">
+            <button type="button" 
+                    class="btn-gold py-3.5 px-8 text-sm"
+                    onclick="window.AyurraApp.addToCart('skin-repair-kit-combo', 1)">
+              <span>Add Combo to Cart</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            </button>
+
+            <button type="button" 
+                    class="btn-whatsapp py-3.5 px-6 text-sm"
+                    onclick="window.AyurraApp.orderSingleViaWhatsApp('skin-repair-kit-combo', 1)">
+              <span>Buy Combo on WhatsApp</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="relative bg-white/5 p-4 rounded-3xl border border-ayurra-gold/30 backdrop-blur-sm">
+            <img src="assets/images/skin-repair-kit-combo.jpg" alt="Skin Repair Kit Combo Offer" class="w-full rounded-2xl shadow-2xl object-cover">
+            <div class="absolute -top-3 -right-3 bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
+              Save ₹99
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Complete Catalog Section -->
+  <section id="products-section" class="py-16 md:py-20 bg-ayurra-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Title & Subheading -->
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-xs uppercase font-bold tracking-widest text-ayurra-goldDark">100% Ayurvedic Formulary</span>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-ayurra-primary mt-1">
+          Explore All Herbal Creations
+        </h2>
+        <p class="text-sm sm:text-base text-gray-600 mt-2 font-light">
+          Each formula is lovingly compounded by Anamika using raw plant botanicals, zero parabens, and zero artificial preservatives.
+        </p>
+      </div>
+
+      <!-- Category Filter Pills (Horizontal scroll on mobile) -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-8 no-scrollbar" id="categories-container">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+
+      <!-- Controls Bar (Search + Sort + Counter) -->
+      <div class="bg-white p-4 rounded-2xl border border-ayurra-border shadow-xs flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
+        
+        <!-- Search Input -->
+        <div class="relative w-full md:w-80">
+          <input type="text" 
+                 placeholder="Search by ingredient, concern, or name..." 
+                 class="product-search-input w-full pl-10 pr-4 py-2 text-xs md:text-sm bg-ayurra-surfaceWarm border border-ayurra-border rounded-full focus:outline-none focus:border-ayurra-gold focus:bg-white transition-all">
+          <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+
+        <div class="flex items-center justify-between w-full md:w-auto gap-4">
+          <!-- Item Count Display -->
+          <div id="product-count-display" class="text-xs font-semibold text-gray-500">
+            Showing 26 handmade creations
+          </div>
+
+          <!-- Sort Dropdown -->
+          <div class="flex items-center gap-2">
+            <label for="sort-products-select" class="text-xs text-gray-500 whitespace-nowrap">Sort by:</label>
+            <select id="sort-products-select" class="text-xs font-medium bg-ayurra-surfaceWarm border border-ayurra-border rounded-lg px-3 py-1.5 focus:outline-none focus:border-ayurra-gold cursor-pointer">
+              <option value="featured">Featured / New Launches</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+              <option value="name">Alphabetical</option>
+            </select>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Main Products Grid -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="products-empty" class="hidden text-center py-16 bg-white rounded-2xl border border-ayurra-border p-8">
+        <span class="text-4xl block mb-2">🌿</span>
+        <h3 class="font-serif text-xl font-bold text-ayurra-primary mb-1">No remedies matched your search</h3>
+        <p class="text-xs text-gray-500 mb-4">Try searching for other ingredients like Saffron, Aloe Vera, Neem, or Papaya.</p>
+        <button type="button" class="btn-primary text-xs py-2 px-5" onclick="window.AyurraApp.setCategory('all')">
+          View All Remedies
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Ayurvedic Sacred Ingredients Spotlight -->
+  <section class="py-16 bg-white border-y border-ayurra-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs uppercase font-bold tracking-widest text-ayurra-goldDark">Pharmacopoeia</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ayurra-primary mt-1">
+          Rooted in Healing Botanicals
+        </h2>
+        <p class="text-sm text-gray-600 mt-2 font-light">
+          Anamika sources each botanical sustainably, rejecting synthetics in favor of time-tested healing herbs.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="p-6 bg-ayurra-surfaceWarm rounded-2xl border border-ayurra-border text-center">
+          <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-red-100 text-red-800 flex items-center justify-center text-2xl">
+            🍂
+          </div>
+          <h4 class="font-serif font-bold text-lg text-ayurra-primary mb-1">Himalayan Manjistha</h4>
+          <p class="text-xs text-gray-600 leading-relaxed">
+            Revered blood purifier. Melts away deep stubborn hyperpigmentation and clears blemishes naturally.
+          </p>
+        </div>
+
+        <div class="p-6 bg-ayurra-surfaceWarm rounded-2xl border border-ayurra-border text-center">
+          <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-2xl">
+            ✨
+          </div>
+          <h4 class="font-serif font-bold text-lg text-ayurra-primary mb-1">Kasturi Manjal</h4>
+          <p class="text-xs text-gray-600 leading-relaxed">
+            Wild aromatic turmeric. Powerful antibacterial that produces a natural bridal glow without yellow staining.
+          </p>
+        </div>
+
+        <div class="p-6 bg-ayurra-surfaceWarm rounded-2xl border border-ayurra-border text-center">
+          <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-2xl">
+            🌿
+          </div>
+          <h4 class="font-serif font-bold text-lg text-ayurra-primary mb-1">Bhringraj & Ambal</h4>
+          <p class="text-xs text-gray-600 leading-relaxed">
+            The royal Ayurvedic elixirs for hair vitality. Strengthen roots, arrest excessive fall, and stimulate new growth.
+          </p>
+        </div>
+
+        <div class="p-6 bg-ayurra-surfaceWarm rounded-2xl border border-ayurra-border text-center">
+          <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-rose-100 text-rose-800 flex items-center justify-center text-2xl">
+            🌹
+          </div>
+          <h4 class="font-serif font-bold text-lg text-ayurra-primary mb-1">Damask Rose Water</h4>
+          <p class="text-xs text-gray-600 leading-relaxed">
+            Steam-distilled petal hydrosol that balances natural skin pH, tightens enlarged pores, and calms irritation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Anamika & Brand Story Section -->
+  <section id="about-story" class="py-16 md:py-24 bg-ayurra-surfaceWarm border-b border-ayurra-border relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left: Story Image / Flyers -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative bg-white p-3 rounded-2xl shadow-xl border border-ayurra-borderGold">
+            <img src="assets/images/flyer_menu.jpg" alt="AYURRA Authentic Menu Flyer" class="w-full rounded-xl object-cover shadow-sm cursor-pointer" onclick="window.AyurraApp.openFlyerModal('menu')">
+            <div class="absolute bottom-6 inset-x-6 text-center">
+              <button type="button" 
+                      class="btn-primary text-xs py-2 px-4 shadow-lg backdrop-blur-md"
+                      onclick="window.AyurraApp.openFlyerModal('menu')">
+                🔍 Click to Zoom Authentic Price Menu
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Story Narrative -->
+        <div class="lg:col-span-7">
+          <span class="text-xs uppercase font-bold tracking-widest text-ayurra-goldDark">The Founder's Journey</span>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-ayurra-primary mt-1 mb-6">
+            Handcrafted with a Mother's Devotion.
+          </h2>
+
+          <div class="prose prose-sm text-gray-700 space-y-4 font-light text-base leading-relaxed">
+            <p>
+              <strong>AYURRA by Anamika</strong> was born in a loving family kitchen with a simple, uncompromising promise: <em>"Never put anything on your skin or hair that you wouldn't trust nature to create."</em>
+            </p>
+            <p>
+              Troubled by the ubiquitous synthetic parabens, artificial fragrances, and chemical sulfates found in commercial drugstore beauty products, Anamika turned to her ancestral Ayurvedic heirloom recipes. She began handcrafting cold-processed soaps, slow-brewed herbal hair elixirs, and nourishing winter creams using raw botanical extracts, edible cold-pressed oils, and therapeutic herbs.
+            </p>
+            <p>
+              What started as small gifts for family and neighbors quickly blossomed into an artisan movement as people experienced visible, healthy, lasting transformation in their skin and hair. Every jar and bar is still prepared in small batches, inspected personally by Anamika, and dispatched fresh.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-8 mt-8 border-t border-ayurra-border">
+            <div>
+              <span class="font-serif text-3xl font-bold text-ayurra-goldDark">100%</span>
+              <span class="block text-xs text-gray-600 mt-1">Natural Ingredients</span>
+            </div>
+            <div>
+              <span class="font-serif text-3xl font-bold text-ayurra-goldDark">0%</span>
+              <span class="block text-xs text-gray-600 mt-1">Chemical Preservatives</span>
+            </div>
+            <div>
+              <span class="font-serif text-3xl font-bold text-ayurra-goldDark">Small Batch</span>
+              <span class="block text-xs text-gray-600 mt-1">Artisanal Craftsmanship</span>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-4">
+            <button type="button" 
+                    onclick="window.AyurraApp.openFlyerModal('launch')"
+                    class="btn-primary text-xs py-3 px-6">
+              View Launching Poster
+            </button>
+            <a href="https://wa.me/919876543210?text=Namaste%20Anamika%20ji!%20I%20read%20your%20story%20and%20would%20love%20to%20consult%20you" 
+               target="_blank" 
+               class="btn-whatsapp text-xs py-3 px-6">
+              Chat with Anamika on WhatsApp
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Reviews & Testimonials Section -->
+  <section id="reviews-section" class="py-16 md:py-20 bg-white border-b border-ayurra-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+        <div>
+          <span class="text-xs uppercase font-bold tracking-widest text-ayurra-goldDark">Love from Our Community</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ayurra-primary mt-1">
+            Real Words from Verified Patrons
+          </h2>
+        </div>
+        <div class="mt-4 md:mt-0">
+          <button type="button" 
+                  class="btn-outline text-xs py-2 px-5"
+                  onclick="window.AyurraApp.openDialog('review-form-modal')">
+            ✍️ Write a Review
+          </button>
+        </div>
+      </div>
+
+      <!-- Reviews Grid -->
+      <div id="reviews-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Frequently Asked Questions (Accordion) -->
+  <section class="py-16 bg-ayurra-bg border-b border-ayurra-border">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-xs uppercase font-bold tracking-widest text-ayurra-goldDark">Got Questions?</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ayurra-primary mt-1">
+          Frequently Asked Questions
+        </h2>
+      </div>
+
+      <div class="space-y-4">
+        <details class="bg-white p-5 rounded-xl border border-ayurra-border shadow-xs group cursor-pointer">
+          <summary class="font-serif font-semibold text-lg text-ayurra-primary flex items-center justify-between list-none">
+            <span>Are AYURRA products suitable for sensitive or allergy-prone skin?</span>
+            <span class="text-ayurra-gold group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-gray-600 mt-3 leading-relaxed">
+            Yes! Because we formulate with 100% natural cold-pressed plant oils, fresh fruit extracts, and pure herb infusions without synthetic parabens, dyes, or artificial fragrances, our products are extremely gentle. For hypersensitive skin, we specifically recommend our Rice Milk Soap and Aloe Vera Moisturiser. As with any botanical remedy, a 24-hour patch test is always recommended.
+          </p>
+        </details>
+
+        <details class="bg-white p-5 rounded-xl border border-ayurra-border shadow-xs group cursor-pointer">
+          <summary class="font-serif font-semibold text-lg text-ayurra-primary flex items-center justify-between list-none">
+            <span>What is the shelf life of handmade remedies?</span>
+            <span class="text-ayurra-gold group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-gray-600 mt-3 leading-relaxed">
+            Because we use zero harmful chemical preservatives, our creams and hair oils have a fresh shelf life of 6 to 9 months when stored in a cool, dry place away from direct sunlight. Our handcrafted soaps have a shelf life of 12 months. Each product is crafted in fresh small batches before dispatch.
+          </p>
+        </details>
+
+        <details class="bg-white p-5 rounded-xl border border-ayurra-border shadow-xs group cursor-pointer">
+          <summary class="font-serif font-semibold text-lg text-ayurra-primary flex items-center justify-between list-none">
+            <span>How do I place an order directly on WhatsApp?</span>
+            <span class="text-ayurra-gold group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-gray-600 mt-3 leading-relaxed">
+            You can either click the green "Order via WhatsApp" button on any individual product card, or add multiple items to your Cart and click "Order via WhatsApp" inside the Cart Drawer. A pre-formatted message listing your items, prices, and address will open in WhatsApp so you can chat directly with Anamika!
+          </p>
+        </details>
+
+        <details class="bg-white p-5 rounded-xl border border-ayurra-border shadow-xs group cursor-pointer">
+          <summary class="font-serif font-semibold text-lg text-ayurra-primary flex items-center justify-between list-none">
+            <span>What payment methods do you accept?</span>
+            <span class="text-ayurra-gold group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-gray-600 mt-3 leading-relaxed">
+            We accept all UPI applications (Google Pay, PhonePe, Paytm, BHIM), Direct Bank IMPS/NEFT transfers, and Cash on Delivery (COD) for supported pin codes. Payment details are shared instantly upon order confirmation.
+          </p>
+        </details>
+
+        <details class="bg-white p-5 rounded-xl border border-ayurra-border shadow-xs group cursor-pointer">
+          <summary class="font-serif font-semibold text-lg text-ayurra-primary flex items-center justify-between list-none">
+            <span>How fast is shipping across India?</span>
+            <span class="text-ayurra-gold group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-gray-600 mt-3 leading-relaxed">
+            Orders are packed within 24 hours of receiving your confirmation. Standard courier delivery takes 2 to 4 business days for metro cities, and 4 to 6 business days for the rest of India. You will receive courier tracking updates right on your WhatsApp.
+          </p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Newsletter & Footer -->
+  <footer class="bg-ayurra-primary text-gray-300 pt-16 pb-12 border-t border-ayurra-borderGold">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Newsletter Row -->
+      <div class="bg-white/5 p-8 rounded-3xl border border-ayurra-gold/30 mb-14 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <h3 class="font-serif text-2xl font-bold text-white mb-1">Join the AYURRA Circle</h3>
+          <p class="text-xs text-gray-300">Subscribe for early access to new seasonal batches, Ayurvedic wellness tips, and 10% off your first order.</p>
+        </div>
+        <form class="flex w-full md:w-auto gap-2" onsubmit="event.preventDefault(); window.AyurraApp.showToast('Thank you! Use code AYURRA10 for 10% off', '🎁'); this.reset();">
+          <input type="email" placeholder="Enter your email address" required class="px-4 py-2.5 rounded-full text-xs bg-white/10 text-white placeholder-gray-400 border border-white/20 focus:outline-none focus:border-ayurra-gold flex-grow md:w-64">
+          <button type="submit" class="btn-gold text-xs py-2.5 px-5 whitespace-nowrap">Subscribe</button>
+        </form>
+      </div>
+
+      <!-- Links Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+        
+        <!-- Brand Col -->
+        <div class="lg:col-span-2">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full overflow-hidden border border-ayurra-gold">
+              <img src="assets/images/logo.jpg" alt="AYURRA" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <span class="block font-serif text-xl font-bold text-white">AYURRA</span>
+              <span class="block text-[10px] uppercase tracking-widest text-ayurra-gold">by Anamika</span>
+            </div>
+          </div>
+          <p class="text-xs text-gray-400 leading-relaxed max-w-sm mb-4">
+            Handmade with love. Pure botanical Ayurvedic remedies formulated to heal, protect, and illuminate your skin and hair naturally.
+          </p>
+          <div class="text-xs text-ayurra-gold font-medium">
+            100% Ayurvedic • No Chemicals • No Synthetic Preservatives
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-serif font-bold text-white text-sm mb-4">Quick Links</h4>
+          <ul class="text-xs space-y-2">
+            <li><a href="#hero" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="#products-section" class="hover:text-white transition-colors">Shop All 26 Remedies</a></li>
+            <li><a href="#combos-spotlight" class="hover:text-white transition-colors">Combo Offers</a></li>
+            <li><a href="#about-story" class="hover:text-white transition-colors">About Anamika</a></li>
+            <li><a href="#reviews-section" class="hover:text-white transition-colors">Verified Customer Reviews</a></li>
+          </ul>
+        </div>
+
+        <!-- Categories -->
+        <div>
+          <h4 class="font-serif font-bold text-white text-sm mb-4">Categories</h4>
+          <ul class="text-xs space-y-2">
+            <li><a href="javascript:void(0)" onclick="window.AyurraApp.setCategory('creams')" class="hover:text-white transition-colors">Creams & Moisturiser</a></li>
+            <li><a href="javascript:void(0)" onclick="window.AyurraApp.setCategory('soaps')" class="hover:text-white transition-colors">Handmade Cold Process Soaps</a></li>
+            <li><a href="javascript:void(0)" onclick="window.AyurraApp.setCategory('hair')" class="hover:text-white transition-colors">Herbal Hair Oils & Shampoos</a></li>
+            <li><a href="javascript:void(0)" onclick="window.AyurraApp.setCategory('facewash')" class="hover:text-white transition-colors">Fruit & Petal Face Wash</a></li>
+            <li><a href="javascript:void(0)" onclick="window.AyurraApp.setCategory('ubtan')" class="hover:text-white transition-colors">Bridal Ubtan & Hair Packs</a></li>
+            <li><a href="javascript:void(0)" onclick="window.AyurraApp.setCategory('lips')" class="hover:text-white transition-colors">Natural Lip Balms</a></li>
+          </ul>
+        </div>
+
+        <!-- Direct Contact -->
+        <div>
+          <h4 class="font-serif font-bold text-white text-sm mb-4">Direct Orders</h4>
+          <p class="text-xs text-gray-400 mb-3">
+            For custom orders, gift hampers, or bulk requests:
+          </p>
+          <div class="text-xs space-y-2 font-medium">
+            <div class="flex items-center gap-2 text-green-400">
+              <span>💬</span>
+              <a href="https://wa.me/919876543210" target="_blank" class="hover:underline">Chat on WhatsApp</a>
+            </div>
+            <div class="flex items-center gap-2 text-gray-300">
+              <span>📞</span>
+              <span>Order Pin: On Mobile No.</span>
+            </div>
+            <div class="flex items-center gap-2 text-gray-300">
+              <span>📍</span>
+              <span>Pan-India Dispatch</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright Bar -->
+      <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400">
+        <p>© 2026 AYURRA by Anamika. Handmade With Love. All Rights Reserved.</p>
+        <p class="mt-2 sm:mt-0 flex gap-4">
+          <a href="javascript:void(0)" onclick="window.AyurraApp.openFlyerModal('launch')" class="hover:text-white">View Launch Poster</a>
+          <span>•</span>
+          <a href="javascript:void(0)" onclick="window.AyurraApp.openFlyerModal('menu')" class="hover:text-white">View Menu Card</a>
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       MODAL DIALOGS (HTML5 Native <dialog> as per modern-web-guidance)
+       ========================================================================== -->
+
+  <!-- 1. Cart Drawer Dialog -->
+  <dialog id="cart-drawer" class="drawer-dialog" aria-labelledby="cart-drawer-heading">
+    <div class="drawer-content">
+      <!-- Header -->
+      <div class="p-4 border-b border-ayurra-border flex items-center justify-between bg-ayurra-surfaceWarm">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">🛍️</span>
+          <h3 id="cart-drawer-heading" class="font-serif text-lg font-bold text-ayurra-primary">Your Shopping Cart</h3>
+        </div>
+        <button type="button" 
+                class="p-1 rounded-full text-gray-500 hover:text-black"
+                onclick="window.AyurraApp.closeDialog('cart-drawer')"
+                aria-label="Close Shopping Cart">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Free Shipping Notification Bar -->
+      <div class="p-3 bg-[#FAF5EE] border-b border-ayurra-border text-xs text-gray-700">
+        <div id="cart-shipping-text" class="mb-1.5 text-center">
+          Add <strong>₹499</strong> to get <strong>FREE Delivery</strong> across India!
+        </div>
+        <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+          <div id="cart-shipping-bar" class="h-2 rounded-full bg-ayurra-gold transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Cart Items List Container -->
+      <div class="flex-grow overflow-y-auto p-4 space-y-3" id="cart-items-container">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Empty Cart State -->
+      <div id="cart-empty-state" class="hidden text-center py-16 px-4 my-auto">
+        <span class="text-4xl block mb-2">🌿</span>
+        <h4 class="font-serif text-lg font-bold text-ayurra-primary mb-1">Your cart is empty</h4>
+        <p class="text-xs text-gray-500 mb-4">Discover Anamika's fresh handcrafted botanical remedies.</p>
+        <button type="button" class="btn-primary text-xs py-2 px-5" onclick="window.AyurraApp.closeDialog('cart-drawer')">
+          Explore Catalog
+        </button>
+      </div>
+
+      <!-- Footer & Checkout Actions -->
+      <div id="cart-footer-section" class="p-4 bg-white border-t border-ayurra-border shadow-lg">
+        
+        <!-- Coupon Form -->
+        <form id="coupon-apply-form" class="flex gap-2 mb-3">
+          <input type="text" 
+                 id="coupon-input-field" 
+                 placeholder="Coupon (e.g. LAUNCH20)" 
+                 class="flex-grow text-xs uppercase px-3 py-1.5 bg-ayurra-surfaceWarm border border-ayurra-border rounded-lg focus:outline-none focus:border-ayurra-gold">
+          <button type="submit" class="text-xs font-semibold bg-gray-200 hover:bg-gray-300 px-3 py-1.5 rounded-lg transition-colors">
+            Apply
+          </button>
+        </form>
+
+        <!-- Order Note Input -->
+        <div class="mb-3">
+          <input type="text" 
+                 id="cart-order-note" 
+                 placeholder="Gift message or note for Anamika..." 
+                 class="w-full text-xs px-3 py-1.5 bg-ayurra-surfaceWarm border border-ayurra-border rounded-lg focus:outline-none focus:border-ayurra-gold">
+        </div>
+
+        <!-- Price Breakdown -->
+        <div class="space-y-1.5 text-xs text-gray-600 mb-4">
+          <div class="flex justify-between">
+            <span>Subtotal:</span>
+            <span id="cart-subtotal-val" class="font-semibold text-gray-800">₹0</span>
+          </div>
+          <div id="cart-discount-row" class="hidden flex justify-between text-green-700 font-semibold">
+            <span>Discount:</span>
+            <span id="cart-discount-val">-₹0</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Shipping:</span>
+            <span id="cart-shipping-val" class="font-semibold text-gray-800">FREE</span>
+          </div>
+          <div class="flex justify-between text-sm font-bold text-ayurra-primary pt-2 border-t border-gray-200">
+            <span>Total:</span>
+            <span id="cart-grand-total-val" class="text-base text-[#8C6828]">₹0</span>
+          </div>
+        </div>
+
+        <!-- Checkout Buttons -->
+        <div class="flex flex-col gap-2">
+          <button type="button" 
+                  class="btn-whatsapp w-full text-xs py-3"
+                  onclick="window.AyurraApp.orderCartViaWhatsApp()">
+            <span>Order Full Cart on WhatsApp</span>
+          </button>
+
+          <button type="button" 
+                  class="btn-primary w-full text-xs py-3"
+                  onclick="window.AyurraApp.closeDialog('cart-drawer'); window.AyurraApp.openDialog('checkout-modal');">
+            <span>Online Checkout Form</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 2. Wishlist Drawer Dialog -->
+  <dialog id="wishlist-drawer" class="drawer-dialog" aria-labelledby="wishlist-heading">
+    <div class="drawer-content">
+      <div class="p-4 border-b border-ayurra-border flex items-center justify-between bg-ayurra-surfaceWarm">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">❤️</span>
+          <h3 id="wishlist-heading" class="font-serif text-lg font-bold text-ayurra-primary">Saved Favorites</h3>
+        </div>
+        <button type="button" 
+                class="p-1 rounded-full text-gray-500 hover:text-black"
+                onclick="window.AyurraApp.closeDialog('wishlist-drawer')"
+                aria-label="Close Wishlist">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="flex-grow overflow-y-auto p-4 space-y-3" id="wishlist-items-container">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <div id="wishlist-empty-state" class="hidden text-center py-16 px-4 my-auto">
+        <span class="text-4xl block mb-2">🤍</span>
+        <h4 class="font-serif text-lg font-bold text-ayurra-primary mb-1">Your wishlist is empty</h4>
+        <p class="text-xs text-gray-500 mb-4">Click the heart icon on any remedy to save it here.</p>
+        <button type="button" class="btn-primary text-xs py-2 px-5" onclick="window.AyurraApp.closeDialog('wishlist-drawer')">
+          Browse Remedies
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 3. Product Quick View Modal Dialog -->
+  <dialog id="product-modal" class="popup-dialog" aria-labelledby="product-modal-title">
+    <div class="popup-content relative">
+      <button type="button" 
+              class="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-gray-600 hover:text-black flex items-center justify-center shadow-md transition-colors"
+              onclick="window.AyurraApp.closeDialog('product-modal')"
+              aria-label="Close Product Details">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div id="product-modal-content">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 4. Checkout Modal Dialog -->
+  <dialog id="checkout-modal" class="popup-dialog" aria-labelledby="checkout-modal-title">
+    <div class="popup-content relative max-w-xl">
+      <button type="button" 
+              class="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-gray-600 hover:text-black flex items-center justify-center shadow-md transition-colors"
+              onclick="window.AyurraApp.closeDialog('checkout-modal')"
+              aria-label="Close Checkout">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div id="checkout-modal-content" class="p-6 md:p-8 overflow-y-auto max-h-[85vh]">
+        <div class="text-center mb-6">
+          <span class="text-xs uppercase font-bold tracking-widest text-ayurra-goldDark">Direct from Anamika</span>
+          <h3 id="checkout-modal-title" class="font-serif text-2xl font-bold text-ayurra-primary mt-1">Complete Delivery Details</h3>
+        </div>
+
+        <form id="checkout-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Your Full Name *</label>
+            <input type="text" name="name" required placeholder="e.g. Priya Sharma" class="w-full text-xs px-3.5 py-2.5 bg-ayurra-surfaceWarm border border-ayurra-border rounded-lg focus:outline-none focus:border-ayurra-gold">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">WhatsApp Mobile Number *</label>
+              <input type="tel" name="phone" required placeholder="e.g. 9876543210" class="w-full text-xs px-3.5 py-2.5 bg-ayurra-surfaceWarm border border-ayurra-border rounded-lg focus:outline-none focus:border-ayurra-gold">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">PIN Code *</label>
+              <input type="text" name="pincode" required placeholder="e.g. 560034" class="w-full text-xs px-3.5 py-2.5 bg-ayurra-surfaceWarm border border-ayurra-border rounded-lg focus:outline-none focus:border-ayurra-gold">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Shipping Address (House No, Street, Landmark) *</label>
+            <textarea name="address" required rows="2" placeholder="Full postal delivery address" class="w-full text-xs px-3.5 py-2.5 bg-ayurra-surfaceWarm border border-ayurra-border rounded-lg focus:outline-none focus:border-ayurra-gold"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">City *</label>
+              <input type="text" name="city" required placeholder="City name" class="w-full text-xs px-3.5 py-2.5 bg-ayurra-surfaceWarm border border-ayurra-border rounded-lg focus:outline-none focus:border-ayurra-gold">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Payment Preference *</label>
+              <select name="payment" class="w-full text-xs px-3.5 py-2.5 bg-ayurra-surfaceWarm border border-ayurra-border rounded-lg focus:outline-none focus:border-ayurra-gold cursor-pointer">
+                <option value="upi">UPI (GPay / PhonePe / Paytm / QR)</option>
+                <option value="cod">Cash on Delivery (COD)</option>
+                <option value="bank">Direct Bank IMPS / NEFT</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pt-4">
+            <button type="submit" class="btn-primary w-full py-3 text-sm">
+              Confirm Order & Generate Invoice
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 5. Flyer Lightbox Modal Dialog -->
+  <dialog id="flyer-modal" class="popup-dialog" aria-labelledby="flyer-modal-title">
+    <div class="popup-content relative max-w-2xl bg-black/90 p-4">
+      <button type="button" 
+              class="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-white/20 hover:bg-white text-white hover:text-black flex items-center justify-center transition-colors"
+              onclick="window.AyurraApp.closeDialog('flyer-modal')"
+              aria-label="Close Flyer Lightbox">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="text-center mb-2">
+        <h4 id="flyer-modal-title" class="font-serif text-white text-base">Authentic Flyer Document</h4>
+      </div>
+
+      <div class="overflow-y-auto max-h-[80vh] flex items-center justify-center p-2">
+        <img id="flyer-modal-img" src="" alt="AYURRA Flyer" class="max-w-full h-auto rounded-lg shadow-2xl">
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 6. Review Form Modal Dialog -->
+  <dialog id="review-form-modal" class="popup-dialog" aria-labelledby="review-form-title">
+    <div class="popup-content relative max-w-md">
+      <button type="button" 
+              class="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-gray-600 hover:text-black flex items-center justify-center shadow-md transition-colors"
+              onclick="window.AyurraApp.closeDialog('review-form-modal')"
+              aria-label="Close Review Form">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="p-6 md:p-8">
+        <h3 id="review-form-title" class="font-serif text-2xl font-bold text-ayurra-primary mb-1">Share Your Experience</h3>
+        <p class="text-xs text-gray-500 mb-6">Your feedback helps Anamika perfect her handcrafted batches.</p>
+
+        <form id="add-review-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Your Name *</label>
+            <input type="text" name="author" required placeholder="e.g. Shalini Roy" class="w-full text-xs px-3.5 py-2 bg-ayurra-surfaceWarm border border-ayurra-border rounded-lg focus:outline-none focus:border-ayurra-gold">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">City / Location</label>
+            <input type="text" name="location" placeholder="e.g. Mumbai, Maharashtra" class="w-full text-xs px-3.5 py-2 bg-ayurra-surfaceWarm border border-ayurra-border rounded-lg focus:outline-none focus:border-ayurra-gold">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Star Rating</label>
+            <select name="rating" class="w-full text-xs px-3.5 py-2 bg-ayurra-surfaceWarm border border-ayurra-border rounded-lg focus:outline-none focus:border-ayurra-gold cursor-pointer">
+              <option value="5">★★★★★ (5 Stars - Outstanding)</option>
+              <option value="4">★★★★☆ (4 Stars - Very Good)</option>
+              <option value="3">★★★☆☆ (3 Stars - Average)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Your Honest Review *</label>
+            <textarea name="comment" required rows="3" placeholder="Tell us about the scent, texture, or results..." class="w-full text-xs px-3.5 py-2 bg-ayurra-surfaceWarm border border-ayurra-border rounded-lg focus:outline-none focus:border-ayurra-gold"></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary w-full py-2.5 text-xs">
+            Submit Review
+          </button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 7. Mobile Navigation Drawer Dialog -->
+  <dialog id="mobile-nav-modal" class="drawer-dialog" aria-labelledby="mobile-nav-title">
+    <div class="drawer-content">
+      <div class="p-4 border-b border-ayurra-border flex items-center justify-between bg-ayurra-surfaceWarm">
+        <h3 id="mobile-nav-title" class="font-serif text-lg font-bold text-ayurra-primary">Navigation</h3>
+        <button type="button" 
+                class="p-1 rounded-full text-gray-500 hover:text-black"
+                onclick="window.AyurraApp.closeDialog('mobile-nav-modal')"
+                aria-label="Close Navigation">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-4 text-sm font-medium">
+        <a href="#hero" onclick="window.AyurraApp.closeDialog('mobile-nav-modal')" class="block py-2 border-b border-gray-100">Home</a>
+        <a href="#products-section" onclick="window.AyurraApp.closeDialog('mobile-nav-modal'); window.AyurraApp.setCategory('all');" class="block py-2 border-b border-gray-100">All 26 Remedies</a>
+        <a href="javascript:void(0)" onclick="window.AyurraApp.closeDialog('mobile-nav-modal'); window.AyurraApp.setCategory('creams');" class="block py-2 border-b border-gray-100">Creams & Moisturiser</a>
+        <a href="javascript:void(0)" onclick="window.AyurraApp.closeDialog('mobile-nav-modal'); window.AyurraApp.setCategory('soaps');" class="block py-2 border-b border-gray-100">Handmade Soaps</a>
+        <a href="javascript:void(0)" onclick="window.AyurraApp.closeDialog('mobile-nav-modal'); window.AyurraApp.setCategory('hair');" class="block py-2 border-b border-gray-100">Hair Care</a>
+        <a href="#combos-spotlight" onclick="window.AyurraApp.closeDialog('mobile-nav-modal')" class="block py-2 border-b border-gray-100 text-amber-800 font-bold">Combo Offers</a>
+        <a href="#about-story" onclick="window.AyurraApp.closeDialog('mobile-nav-modal')" class="block py-2 border-b border-gray-100">Story of Anamika</a>
+        <a href="#reviews-section" onclick="window.AyurraApp.closeDialog('mobile-nav-modal')" class="block py-2 border-b border-gray-100">Patron Reviews</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Floating WhatsApp Quick Button -->
+  <a href="https://wa.me/919876543210?text=Namaste%20Anamika%20ji!%20I%20would%20like%20to%20order%20from%20AYURRA" 
+     target="_blank" 
+     class="floating-whatsapp"
+     aria-label="Direct WhatsApp Message with Anamika">
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.173.086.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.072.043.419-.101.824z"/></svg>
+    <span>Order with Anamika</span>
+  </a>
+
+  <!-- Mobile Bottom Sticky Navigation -->
+  <nav class="mobile-nav-bar" aria-label="Mobile Bottom Bar">
+    <a href="#hero" class="flex flex-col items-center text-[10px] text-gray-600 hover:text-ayurra-primary">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="#products-section" class="flex flex-col items-center text-[10px] text-gray-600 hover:text-ayurra-primary">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+      <span>Catalog</span>
+    </a>
+    <button type="button" onclick="window.AyurraApp.openDialog('wishlist-drawer')" class="flex flex-col items-center text-[10px] text-gray-600 hover:text-ayurra-primary relative">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+      <span>Wishlist</span>
+      <span class="wishlist-badge-count hidden absolute -top-1 right-2 w-3.5 h-3.5 rounded-full bg-red-500 text-white text-[9px] font-bold flex items-center justify-center">0</span>
+    </button>
+    <button type="button" onclick="window.AyurraApp.openDialog('cart-drawer')" class="flex flex-col items-center text-[10px] text-gray-600 hover:text-ayurra-primary relative">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+      <span>Cart</span>
+      <span class="cart-badge-count hidden absolute -top-1 right-1 w-3.5 h-3.5 rounded-full bg-ayurra-gold text-white text-[9px] font-bold flex items-center justify-center">0</span>
+    </button>
+  </nav>
+
+  <!-- Core JavaScript Modules -->
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+
+</body>
+</html>
