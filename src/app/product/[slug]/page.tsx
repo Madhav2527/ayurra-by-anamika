@@ -147,7 +147,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
                     onError={(e) => {
                       const target = e.target as HTMLImageElement;
                       target.srcset = "";
-                      target.src = "/images/products/IMG_7148_crop_01_product_1.jpg";
+                      target.src = "/images/products/winter-moisturiser.jpg";
                     }}
                     className="object-cover object-center"
                   />
@@ -157,7 +157,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
           )}
 
           {/* Main Display Image */}
-          <div className="relative aspect-[4/5] flex-1 bg-ivory/40 border border-[#EBE3D8] overflow-hidden">
+          <div className="relative aspect-square flex-1 bg-[#FAF7F2] rounded-2xl border border-[#EBE3D8] overflow-hidden shadow-xs">
             {images[selectedImageIdx] && (
               <Image
                 src={images[selectedImageIdx].image_url}
@@ -169,22 +169,22 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
                 onError={(e) => {
                   const target = e.target as HTMLImageElement;
                   target.srcset = "";
-                  target.src = "/images/products/IMG_7148_crop_01_product_1.jpg";
+                  target.src = "/images/products/winter-moisturiser.jpg";
                 }}
                 className="object-cover object-center transition-all duration-500"
               />
             )}
 
             {/* Badges */}
-            <div className="absolute top-4 left-4 flex flex-col gap-1.5">
+            <div className="absolute top-3.5 left-3.5 flex flex-col gap-1.5">
               {product.is_bestseller && (
-                <span className="bg-[#2D2A26] text-[#FAF8F5] text-[10px] uppercase tracking-wider px-3 py-1 font-sans font-semibold shadow-sm">
+                <span className="bg-[#1C3326] text-[#FAF8F5] text-[10px] uppercase tracking-wider px-3 py-1 rounded-full font-sans font-semibold shadow-sm">
                   🔥 Hottest Pick
                 </span>
               )}
               {product.is_new && !product.is_bestseller && (
-                <span className="bg-ivory text-charcoal text-[10px] uppercase tracking-widest px-3 py-1 font-sans font-medium border border-champagne">
-                  ✦ New Drop
+                <span className="bg-white/95 text-[#1C3326] text-[10px] uppercase tracking-widest px-3 py-1 rounded-full font-sans font-semibold border border-[#C5A059]">
+                  ✦ Fresh Batch
                 </span>
               )}
             </div>
@@ -217,12 +217,12 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
             <h1 className="font-serif text-3xl sm:text-4xl text-charcoal leading-snug">
               {product.name}
             </h1>
-            <div className="pt-2 flex items-baseline gap-3">
-              <span className="text-2xl font-serif text-charcoal font-medium">
+            <div className="pt-2 flex items-baseline gap-3 flex-wrap">
+              <span className="text-2xl sm:text-3xl font-serif text-[#1C3326] font-bold">
                 ₹{currentPrice.toLocaleString("en-IN")}
               </span>
-              <span className="text-xs font-sans text-taupe font-light">
-                Inclusive of all taxes &bull; Prepaid only
+              <span className="text-xs font-sans text-gray-500 font-light">
+                Inclusive of all taxes &bull; UPI, Cards &amp; COD
               </span>
             </div>
           </div>
@@ -357,31 +357,31 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
           {/* Delivery & Care Trust Accordion */}
           <div className="border-t border-[#EBE3D8] pt-6 space-y-4 text-xs font-sans">
             <div className="flex items-start gap-3">
-              <Truck className="w-4 h-4 text-taupe shrink-0 mt-0.5" />
+              <Truck className="w-4 h-4 text-[#8C6828] shrink-0 mt-0.5" />
               <div>
-                <p className="font-medium text-charcoal">Express Shipping Across India</p>
-                <p className="text-charcoal/70 mt-0.5 font-light">
-                  Orders dispatched within 24-48 hours via BlueDart / Delhivery. Estimated delivery 4-6 business days. Free on orders above ₹999.
+                <p className="font-semibold text-[#1C3326]">Express Shipping Across India</p>
+                <p className="text-gray-600 mt-0.5 font-light">
+                  Freshly packed and dispatched within 24–48 hours via BlueDart / Delhivery. Delivery in 3–6 business days.
                 </p>
               </div>
             </div>
 
             <div className="flex items-start gap-3">
-              <RotateCcw className="w-4 h-4 text-taupe shrink-0 mt-0.5" />
+              <RotateCcw className="w-4 h-4 text-[#8C6828] shrink-0 mt-0.5" />
               <div>
-                <p className="font-medium text-charcoal">7-Day Replacement Guarantee</p>
-                <p className="text-charcoal/70 mt-0.5 font-light">
+                <p className="font-semibold text-[#1C3326]">7-Day Replacement Guarantee</p>
+                <p className="text-gray-600 mt-0.5 font-light">
                   In the rare event of transit damage or leakage, we offer hassle-free replacements. Due to Ayurvedic hygiene and batch safety, products are non-returnable once opened.
                 </p>
               </div>
             </div>
 
             <div className="flex items-start gap-3">
-              <ShieldCheck className="w-4 h-4 text-taupe shrink-0 mt-0.5" />
+              <ShieldCheck className="w-4 h-4 text-[#8C6828] shrink-0 mt-0.5" />
               <div>
-                <p className="font-medium text-charcoal">100% Prepaid Verification</p>
-                <p className="text-charcoal/70 mt-0.5 font-light">
-                  We operate exclusively on prepaid orders to guarantee dedicated boutique gift packaging and priority dispatch.
+                <p className="font-semibold text-[#1C3326]">100% Authentic Small-Batch Craft</p>
+                <p className="text-gray-600 mt-0.5 font-light">
+                  Hand-poured without parabens, sulfates, or artificial fillers, and inspected personally before dispatch.
                 </p>
               </div>
             </div>
@@ -393,17 +393,17 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
 
       {/* Related Products Carousel/Grid */}
       {relatedProducts.length > 0 && (
-        <section className="pt-12 border-t border-[#EBE3D8] space-y-8">
+        <section className="pt-10 border-t border-[#EBE3D8] space-y-6 sm:space-y-8">
           <div className="text-center space-y-1">
-            <span className="text-xs uppercase tracking-widest text-taupe font-sans">
-              Pair With Delicate Pieces
+            <span className="text-xs uppercase tracking-widest text-[#8C6828] font-sans font-bold">
+              Complete Your Ritual
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl text-charcoal">
-              You May Also Adore
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C3326]">
+              Pairs Beautifully With
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-6">
             {relatedProducts.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}

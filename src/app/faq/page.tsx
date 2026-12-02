@@ -28,8 +28,8 @@ const FAQS: FAQItem[] = [
   },
   {
     category: "shipping",
-    question: "How do I qualify for complimentary shipping?",
-    answer: "All orders totaling ₹999 or above automatically receive Free Express Delivery at checkout. For orders under ₹999, a flat shipping fee of ₹99 is charged to cover secure express courier handling.",
+    question: "What are the domestic shipping charges?",
+    answer: "We charge a flat transparent shipping fee of ₹70 across India to ensure safe, insured packaging and tracked express courier delivery.",
   },
   {
     category: "care",
@@ -84,7 +84,7 @@ export default function FAQPage() {
           Frequently Asked Questions
         </h1>
         <p className="text-xs sm:text-sm text-charcoal/70 font-sans max-w-md mx-auto font-light">
-          Everything you need to know about our handcrafted pearls, prepaid checkout, unboxing care, and express dispatch.
+          Everything you need to know about our handcrafted Ayurvedic skincare, online checkout, batch care, and express dispatch.
         </p>
       </div>
 
@@ -94,7 +94,7 @@ export default function FAQPage() {
           { label: "All Questions", value: "all" },
           { label: "Orders & Payments", value: "orders" },
           { label: "Shipping & Delivery", value: "shipping" },
-          { label: "Jewelry Care", value: "care" },
+          { label: "Ayurvedic Care", value: "care" },
           { label: "Returns & Replacements", value: "returns" },
           { label: "Gifting", value: "gifting" },
         ].map((tab) => (

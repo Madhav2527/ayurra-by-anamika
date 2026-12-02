@@ -176,9 +176,9 @@ function ShopContent() {
 
       {/* Product Grid */}
       {loading ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6">
           {[...Array(8)].map((_, i) => (
-            <div key={i} className="aspect-[3/4] bg-gray-200 animate-pulse rounded-lg" />
+            <div key={i} className="aspect-[3/4] bg-[#EFE9DF] animate-pulse rounded-2xl" />
           ))}
         </div>
       ) : filteredProducts.length === 0 ? (
@@ -198,9 +198,9 @@ function ShopContent() {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-          {filteredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6">
+          {filteredProducts.map((product, idx) => (
+            <ProductCard key={product.id} product={product} priority={idx < 4} />
           ))}
         </div>
       )}

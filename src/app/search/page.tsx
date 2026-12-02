@@ -44,11 +44,11 @@ export default function SearchPage() {
       
       {/* Search Header & Input */}
       <div className="max-w-2xl mx-auto text-center space-y-6">
-        <span className="text-xs uppercase tracking-[0.25em] text-taupe font-sans block">
-          Boutique Discovery
+        <span className="text-xs uppercase tracking-[0.25em] text-[#8C6828] font-sans font-bold block">
+          AYURRA Discovery
         </span>
-        <h1 className="font-serif text-3xl sm:text-4xl text-charcoal">
-          Find Your Next Keepsake
+        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#1C3326]">
+          Find Your Pure Remedy
         </h1>
 
         <div className="relative max-w-xl mx-auto">
@@ -56,9 +56,9 @@ export default function SearchPage() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by pearl, choker, hair bow, phone charm, earrings..."
+            placeholder="Search winter moisturiser, beetroot soap, hair oil, rose face wash..."
             autoFocus
-            className="w-full bg-white border border-champagne px-5 py-4 pl-12 pr-12 text-sm text-charcoal placeholder:text-taupe focus:outline-none focus:border-charcoal shadow-sm font-sans"
+            className="w-full bg-white border border-[#DFCDB2] rounded-full px-5 py-3.5 pl-12 pr-12 text-sm text-[#1C3326] placeholder:text-gray-400 focus:outline-none focus:border-[#C5A059] shadow-xs font-sans"
           />
           <SearchIcon className="w-5 h-5 text-taupe absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
           {query && (
@@ -106,7 +106,7 @@ export default function SearchPage() {
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6">
               {filtered.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}

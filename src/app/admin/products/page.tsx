@@ -581,49 +581,49 @@ export default function AdminProductsPage() {
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-[10px] font-sans">
                     <button
                       type="button"
-                      onClick={() => setExtractedData({ ...extractedData, image_url: "https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80" })}
+                      onClick={() => setExtractedData({ ...extractedData, image_url: "/images/products/winter-moisturiser.jpg" })}
                       className="p-1.5 border border-champagne bg-ivory/40 hover:bg-white text-charcoal text-left truncate flex items-center gap-1"
                     >
-                      <span>💅 Glazed Nails</span>
+                      <span>❄️ Winter Cream</span>
                     </button>
                     <button
                       type="button"
-                      onClick={() => setExtractedData({ ...extractedData, image_url: "/images/products/IMG_7148_crop_01_product_1.jpg" })}
+                      onClick={() => setExtractedData({ ...extractedData, image_url: "/images/products/manjistha-night-cream.jpg" })}
                       className="p-1.5 border border-champagne bg-ivory/40 hover:bg-white text-charcoal text-left truncate flex items-center gap-1"
                     >
                       <span>🌿 Manjistha Cream</span>
                     </button>
                     <button
                       type="button"
-                      onClick={() => setExtractedData({ ...extractedData, image_url: "/images/products/IMG_7148_crop_02_product_2.jpg" })}
+                      onClick={() => setExtractedData({ ...extractedData, image_url: "/images/products/ubtan-14-herbs.jpg" })}
                       className="p-1.5 border border-champagne bg-ivory/40 hover:bg-white text-charcoal text-left truncate flex items-center gap-1"
                     >
                       <span>✨ Herbal Ubtan</span>
                     </button>
                     <button
                       type="button"
-                      onClick={() => setExtractedData({ ...extractedData, image_url: "/images/products/IMG_7148_crop_03_product_3.jpg" })}
+                      onClick={() => setExtractedData({ ...extractedData, image_url: "/images/products/manjistha-clarifying-soap.jpg" })}
                       className="p-1.5 border border-champagne bg-ivory/40 hover:bg-white text-charcoal text-left truncate flex items-center gap-1"
                     >
-                      <span>🧼 Beetroot Soap</span>
+                      <span>🧼 Manjistha Soap</span>
                     </button>
                     <button
                       type="button"
-                      onClick={() => setExtractedData({ ...extractedData, image_url: "/images/products/IMG_7164_crop_01_product_1.jpg" })}
+                      onClick={() => setExtractedData({ ...extractedData, image_url: "/images/products/rose-face-wash.jpg" })}
                       className="p-1.5 border border-champagne bg-ivory/40 hover:bg-white text-charcoal text-left truncate flex items-center gap-1"
                     >
-                      <span>🧴 Herbal Shampoo</span>
+                      <span>🌹 Rose Face Wash</span>
                     </button>
                     <button
                       type="button"
-                      onClick={() => setExtractedData({ ...extractedData, image_url: "/images/products/IMG_7164_crop_03_product_3.jpg" })}
+                      onClick={() => setExtractedData({ ...extractedData, image_url: "/images/products/skin-repair-kit-combo.jpg" })}
                       className="p-1.5 border border-champagne bg-ivory/40 hover:bg-white text-charcoal text-left truncate flex items-center gap-1"
                     >
-                      <span>🌸 Rose Face Wash</span>
+                      <span>🎁 Skin Repair Kit</span>
                     </button>
                     <button
                       type="button"
-                      onClick={() => setExtractedData({ ...extractedData, image_url: "/images/products/IMG_7164_crop_02_product_2.jpg" })}
+                      onClick={() => setExtractedData({ ...extractedData, image_url: "/images/products/ambal-hair-oil.jpg" })}
                       className="p-1.5 border border-champagne bg-ivory/40 hover:bg-white text-charcoal text-left truncate flex items-center gap-1"
                     >
                       <span>🌿 Ambal Hair Oil</span>

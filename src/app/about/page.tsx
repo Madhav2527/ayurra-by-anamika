@@ -22,11 +22,12 @@ export default function AboutPage() {
       {/* Editorial Split Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 relative aspect-[4/5] bg-ivory border border-[#EBE3D8] overflow-hidden shadow-xl">
+          <div className="lg:col-span-6 relative aspect-square sm:aspect-[4/5] rounded-2xl bg-ivory border border-[#EBE3D8] overflow-hidden shadow-xl">
             <Image
-              src="/images/products/IMG_7148_crop_01_product_1.jpg"
+              src="/images/products/manjistha-night-cream.jpg"
               alt="AYURRA pure botanical handcrafted skincare remedies"
               fill
+              unoptimized
               className="object-cover object-center"
             />
           </div>

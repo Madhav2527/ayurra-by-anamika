@@ -38,6 +38,55 @@
   @apply bg-white border border-[#EBE3D8] transition-all duration-300 hover:border-champagne hover:shadow-[0_8px_30px_rgb(216,197,171,0.12)];
 }
 
+/* Utility: hide horizontal scrollbars while keeping touch swipe smooth */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Native dialog slide-in drawer for mobile navigation */
+dialog.mobile-drawer {
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-width: none;
+  max-height: none;
+  width: 100dvw;
+  height: 100dvh;
+  background: transparent;
+}
+
+dialog.mobile-drawer::backdrop {
+  background: rgba(28, 51, 38, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+dialog.mobile-drawer[open] .drawer-panel {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.mobile-drawer[open] .drawer-panel {
+    transform: translateX(-100%);
+    opacity: 0.4;
+  }
+}
+
+.drawer-panel {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer-panel {
+    transition: none;
+  }
+}
+
 /* Custom scrollbars */
 ::-webkit-scrollbar {
   width: 6px;

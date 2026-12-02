@@ -58,16 +58,16 @@ export default function ShippingPolicyPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="font-serif text-2xl text-charcoal font-normal">2. Shipping Fees &amp; Complimentary Threshold</h2>
+          <h2 className="font-serif text-2xl text-charcoal font-normal">2. Transparent Shipping Fees</h2>
           <p>
-            We believe in honest, transparent pricing without hidden checkout surcharges:
+            We believe in honest, straightforward pricing without hidden checkout surcharges:
           </p>
           <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm">
             <li>
-              <strong>Orders totaling ₹999 and above:</strong> Complimentary Express Shipping across India.
+              <strong>Standard Flat Express Shipping:</strong> A nominal flat shipping charge of ₹70 is applied across all serviceable PIN codes in India to cover insulated botanical packaging and tracked courier dispatch.
             </li>
             <li>
-              <strong>Orders below ₹999:</strong> A nominal flat shipping charge of ₹99 is applied to cover specialized express logistics and insured handling.
+              <strong>Promotional Campaigns:</strong> When an active seasonal sale includes complimentary shipping, it is automatically applied at checkout.
             </li>
           </ul>
         </section>

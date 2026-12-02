@@ -34,11 +34,11 @@ export default function CartDrawer() {
         onClick={closeCart}
       />
 
-      <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
+      <div className="fixed inset-y-0 right-0 max-w-full flex pl-4 sm:pl-10">
         <div className="w-screen max-w-md bg-white border-l border-[#EBE3D8] shadow-2xl flex flex-col">
           
           {/* Header */}
-          <div className="p-6 border-b border-[#EBE3D8] flex items-center justify-between bg-ivory/40">
+          <div className="px-4 py-4 sm:p-6 border-b border-[#EBE3D8] flex items-center justify-between bg-ivory/40">
             <div className="flex items-center gap-2.5">
               <ShoppingBag className="w-5 h-5 text-taupe-dark" />
               <h2 className="font-serif text-xl tracking-wide text-charcoal">
@@ -111,7 +111,7 @@ export default function CartDrawer() {
                     key={`${item.product.id}-${item.variant?.id || "default"}`}
                     className="flex gap-4 pb-6 border-b border-[#EBE3D8]/70"
                   >
-                    <div className="relative w-20 h-24 bg-ivory/40 border border-[#EBE3D8] shrink-0 overflow-hidden">
+                    <div className="relative w-20 h-20 rounded-xl bg-ivory/40 border border-[#EBE3D8] shrink-0 overflow-hidden">
                       {img && (
                         <Image
                           src={img}
