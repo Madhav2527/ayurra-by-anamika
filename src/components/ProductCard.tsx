@@ -32,7 +32,10 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
   const sizeLabel =
     product.variants?.[0]?.attributes?.weight ||
     product.variants?.[0]?.attributes?.volume ||
+    product.variants?.[0]?.attributes?.bundle ||
     "";
+
+  const isIntroOffer = product.tags?.includes("introductory-offer");
 
   return (
     <article className="group flex flex-col h-full bg-white rounded-2xl border border-[#EBE3D8] overflow-hidden transition-all duration-300 hover:border-[#C5A059] hover:shadow-[0_12px_32px_rgba(140,104,40,0.12)]">
@@ -71,12 +74,17 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
 
         {/* Compact Non-Intrusive Badges */}
         <div className="absolute top-2.5 left-2.5 flex flex-col gap-1 z-10 pointer-events-none">
-          {product.is_bestseller && (
+          {isIntroOffer && (
+            <span className="bg-[#C5A059] text-[#1C3326] text-[9px] sm:text-[10px] uppercase tracking-wider px-2 sm:px-2.5 py-0.5 rounded-full font-sans font-bold shadow-sm">
+              ✦ Intro Offer
+            </span>
+          )}
+          {!isIntroOffer && product.is_bestseller && (
             <span className="bg-[#1C3326]/95 backdrop-blur-xs text-[#FAF8F5] text-[9px] sm:text-[10px] uppercase tracking-wider px-2 sm:px-2.5 py-0.5 rounded-full font-sans font-semibold shadow-sm">
               🔥 Hottest
             </span>
           )}
-          {product.is_new && !product.is_bestseller && (
+          {!isIntroOffer && product.is_new && !product.is_bestseller && (
             <span className="bg-white/95 backdrop-blur-xs text-[#1C3326] text-[9px] sm:text-[10px] uppercase tracking-wider px-2 sm:px-2.5 py-0.5 rounded-full font-sans font-semibold border border-[#C5A059]/70 shadow-2xs">
               ✦ Fresh
             </span>

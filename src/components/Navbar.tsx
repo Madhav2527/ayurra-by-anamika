@@ -34,14 +34,14 @@ export default function Navbar() {
   }
 
   const navLinks = [
-    { label: "Shop All", href: "/shop", tag: "27 Items" },
+    { label: "Shop All", href: "/shop", tag: "33 Items" },
     { label: "Creams & Moisturisers", href: "/category/creams", tag: "5" },
     { label: "Handmade Soaps", href: "/category/soaps", tag: "9" },
     { label: "Hair Care", href: "/category/hair-care", tag: "3" },
     { label: "Face Wash", href: "/category/face-wash", tag: "6" },
     { label: "Ubtan & Packs", href: "/category/ubtan-packs", tag: "2" },
     { label: "Lip Care", href: "/category/lip-care", tag: "2" },
-    { label: "Combos & Kits", href: "/category/combo-offers", tag: "Save" },
+    { label: "Combos & Kits", href: "/category/combo-offers", tag: "7" },
   ];
 
   const desktopLeft = navLinks.slice(0, 4);

@@ -31,8 +31,13 @@ export default function HomePage() {
     loadProducts();
   }, []);
 
-  const launchSpecials = products.filter((p) => p.is_featured).slice(0, 8);
-  const comboKit = products.find((p) => p.category === "combo-offers");
+  const introCombos = products.filter((p) => p.tags?.includes("introductory-offer"));
+  const launchSpecials = products
+    .filter((p) => p.is_featured && !p.tags?.includes("introductory-offer"))
+    .slice(0, 8);
+  const comboKit =
+    products.find((p) => p.id === "ayu-skin-repair-kit") ||
+    products.find((p) => p.category === "combo-offers");
 
   return (
     <div className="space-y-12 sm:space-y-20 pb-16 bg-[#FAF7F2]">
@@ -44,7 +49,13 @@ export default function HomePage() {
             href="/shop"
             className="snap-start px-3.5 py-1.5 rounded-full bg-[#1C3326] text-[#FAF7F2] text-[11px] font-semibold whitespace-nowrap"
           >
-            All 27
+            All 33
+          </Link>
+          <Link
+            href="/category/combo-offers"
+            className="snap-start px-3.5 py-1.5 rounded-full bg-[#C5A059] text-[#1C3326] text-[11px] font-bold whitespace-nowrap"
+          >
+            ✦ Intro Combos
           </Link>
           {CATEGORIES_DATA.map((cat) => (
             <Link
@@ -86,15 +97,15 @@ export default function HomePage() {
                   href="/shop"
                   className="bg-[#1C3326] hover:bg-[#2A4C39] text-[#FAF7F2] py-3.5 px-7 rounded-full text-xs uppercase tracking-widest font-semibold transition-all shadow-md flex items-center justify-center gap-2"
                 >
-                  <span>Explore All 27 Remedies</span>
+                  <span>Explore All 33 Remedies</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
 
                 <Link
-                  href="/about"
-                  className="border border-[#DFCDB2] hover:border-[#8C6828] bg-white text-[#1C3326] py-3.5 px-6 rounded-full text-xs uppercase tracking-widest font-medium transition-all shadow-2xs flex items-center justify-center gap-2"
+                  href="/category/combo-offers"
+                  className="border border-[#C5A059] hover:bg-[#FAF5EE] bg-white text-[#1C3326] py-3.5 px-6 rounded-full text-xs uppercase tracking-widest font-semibold transition-all shadow-2xs flex items-center justify-center gap-2"
                 >
-                  <span>Our Story &bull; Anamika</span>
+                  <span>✦ Introductory Combos</span>
                 </Link>
               </div>
 
@@ -185,7 +196,47 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. FLAGSHIP LAUNCH HIGHLIGHTS */}
+      {/* 2. INTRODUCTORY OFFER COMBO SETS */}
+      {(loading || introCombos.length > 0) && (
+        <section id="introductory-offers" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-10 border-b border-[#E8E2D9] pb-4 gap-3">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs uppercase font-bold tracking-widest text-[#8C6828]">
+                <span>✦ Limited Introductory Offer</span>
+              </span>
+              <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#1C3326] mt-1">
+                Introductory Combo Sets
+              </h2>
+              <p className="text-xs sm:text-sm text-gray-600 mt-1 font-light">
+                Curated Ayurvedic hair &amp; skincare duos starting at ₹259, plus Buy 3 Get 1 Free Artisan Soap Kit.
+              </p>
+            </div>
+            <Link
+              href="/category/combo-offers"
+              className="text-xs uppercase tracking-widest font-semibold text-[#8C6828] hover:text-[#1C3326] inline-flex items-center gap-1.5 shrink-0"
+            >
+              <span>Shop All Combo Offers</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          {loading ? (
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6">
+              {[...Array(4)].map((_, i) => (
+                <div key={i} className="aspect-[3/4] bg-[#EFE9DF] animate-pulse rounded-2xl" />
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-3.5 sm:gap-6">
+              {introCombos.map((product, idx) => (
+                <ProductCard key={product.id} product={product} priority={idx < 3} />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* 3. FLAGSHIP LAUNCH HIGHLIGHTS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-10 border-b border-[#E8E2D9] pb-4 gap-3">
           <div>
@@ -203,7 +254,7 @@ export default function HomePage() {
             href="/shop"
             className="text-xs uppercase tracking-widest font-semibold text-[#8C6828] hover:text-[#1C3326] inline-flex items-center gap-1.5 shrink-0"
           >
-            <span>View All 27 Remedies</span>
+            <span>View All 33 Remedies</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

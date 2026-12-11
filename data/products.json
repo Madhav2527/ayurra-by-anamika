@@ -533,7 +533,7 @@
     "name": "Skin Repair Kit (Day + Night Combo)",
     "slug": "skin-repair-kit-combo",
     "category": "combo-offers",
-    "subcategory": "combo-offers",
+    "subcategory": "skin-combos",
     "description": "The complete 24-hour Ayurvedic skin transformation kit. Includes Day Repair Cream (50g) to protect your skin during daylight, plus Night Repair Cream (50g) to accelerate cellular regeneration while you sleep. Includes a complimentary artisan trial soap bar. Saves \u20b999!",
     "supplier_cost": 380,
     "selling_price": 599,
@@ -1173,6 +1173,303 @@
       "strawberry",
       "antioxidants",
       "freshness"
+    ]
+  },
+  {
+    "id": "ayu-hairfall-shampoo-oil-combo",
+    "sku": "AYU-CMB-02",
+    "name": "Herbal Hairfall Shampoo + Hair Oil Combo",
+    "slug": "herbal-hairfall-shampoo-hair-oil-combo",
+    "category": "combo-offers",
+    "subcategory": "introductory-offers",
+    "description": "Introductory Offer Hairfall Defense Ritual: Combines AYURRA Herbal Hairfall Shampoo (100ml) with slow-brewed Ayurvedic Hair Oil (100ml) enriched with Amla, Bhringraj, and Hibiscus to strengthen roots, reduce breakage, and restore scalp vitality.",
+    "supplier_cost": 170,
+    "selling_price": 259,
+    "custom_markup": 89,
+    "stock": 30,
+    "is_featured": true,
+    "is_bestseller": true,
+    "is_new": true,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-hsoc-1",
+        "image_url": "/images/products/hairfall-shampoo-oil-combo.jpg",
+        "alt_text": "AYURRA Herbal Hairfall Shampoo + Hair Oil Combo (100ml + 100ml)",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-hsoc-100ml",
+        "title": "100ml Shampoo + 100ml Hair Oil",
+        "sku": "AYU-CMB-02-SET",
+        "stock": 30,
+        "attributes": {
+          "bundle": "100ml + 100ml"
+        }
+      }
+    ],
+    "tags": [
+      "combo offers",
+      "introductory-offer",
+      "hairfall",
+      "shampoo",
+      "hair oil",
+      "hair care"
+    ]
+  },
+  {
+    "id": "ayu-silk-shine-shampoo-oil-combo",
+    "sku": "AYU-CMB-03",
+    "name": "Herbal Silk & Shine Shampoo + Hair Oil Combo",
+    "slug": "herbal-silk-shine-shampoo-hair-oil-combo",
+    "category": "combo-offers",
+    "subcategory": "introductory-offers",
+    "description": "Introductory Offer Gloss & Nourishment Ritual: Pairs AYURRA Herbal Silk & Shine Shampoo (100ml) with botanical Hair Oil (100ml) crafted with hibiscus petals, sesame, and cold-pressed oils for mirror-like softness, frizz control, and healthy luster.",
+    "supplier_cost": 170,
+    "selling_price": 259,
+    "custom_markup": 89,
+    "stock": 30,
+    "is_featured": true,
+    "is_bestseller": false,
+    "is_new": true,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-ssoc-1",
+        "image_url": "/images/products/silk-shine-shampoo-oil-combo.jpg",
+        "alt_text": "AYURRA Herbal Silk & Shine Shampoo + Hair Oil Combo (100ml + 100ml)",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-ssoc-100ml",
+        "title": "100ml Shampoo + 100ml Hair Oil",
+        "sku": "AYU-CMB-03-SET",
+        "stock": 30,
+        "attributes": {
+          "bundle": "100ml + 100ml"
+        }
+      }
+    ],
+    "tags": [
+      "combo offers",
+      "introductory-offer",
+      "silk and shine",
+      "shampoo",
+      "hair oil",
+      "hair care"
+    ]
+  },
+  {
+    "id": "ayu-papaya-soap-facewash-combo",
+    "sku": "AYU-CMB-04",
+    "name": "Papaya Soap (100g) + Papaya Face Wash (100ml) Combo",
+    "slug": "papaya-soap-face-wash-combo",
+    "category": "combo-offers",
+    "subcategory": "introductory-offers",
+    "description": "Introductory Offer Fruit Enzyme Glow Set: Combines handcrafted AYURRA Papaya Glow Soap (100g) and gentle Papaya Face Wash (100ml) infused with raw papain enzymes to fade sun tan, unclog pores, and reveal brighter, even-toned skin. Worth \u20b9348 \u2014 save \u20b989!",
+    "supplier_cost": 170,
+    "selling_price": 259,
+    "custom_markup": 89,
+    "stock": 35,
+    "is_featured": true,
+    "is_bestseller": true,
+    "is_new": true,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-psfc-1",
+        "image_url": "/images/products/papaya-soap-facewash-combo.jpg",
+        "alt_text": "AYURRA Papaya Soap 100g + Papaya Face Wash 100ml Combo",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-psfc-set",
+        "title": "100g Soap + 100ml Face Wash",
+        "sku": "AYU-CMB-04-SET",
+        "stock": 35,
+        "attributes": {
+          "bundle": "100g + 100ml"
+        }
+      }
+    ],
+    "tags": [
+      "combo offers",
+      "introductory-offer",
+      "papaya",
+      "face wash",
+      "handmade soap",
+      "brightening"
+    ]
+  },
+  {
+    "id": "ayu-orange-facewash-soap-combo",
+    "sku": "AYU-CMB-05",
+    "name": "Orange Face Wash (100ml) + Orange Soap (100g) Combo",
+    "slug": "orange-face-wash-orange-soap-combo",
+    "category": "combo-offers",
+    "subcategory": "introductory-offers",
+    "description": "Introductory Offer Vitamin C Citrus Ritual: Includes AYURRA Orange Face Wash (100ml) and handcrafted Orange Botanical Soap (100g) enriched with real Nagpur orange zest and natural antioxidants to energize dull skin and promote clear glow.",
+    "supplier_cost": 170,
+    "selling_price": 259,
+    "custom_markup": 89,
+    "stock": 35,
+    "is_featured": true,
+    "is_bestseller": false,
+    "is_new": true,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-ofsc-1",
+        "image_url": "/images/products/orange-facewash-soap-combo.jpg",
+        "alt_text": "AYURRA Orange Face Wash 100ml + Orange Soap 100g Combo",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-ofsc-set",
+        "title": "100ml Face Wash + 100g Soap",
+        "sku": "AYU-CMB-05-SET",
+        "stock": 35,
+        "attributes": {
+          "bundle": "100ml + 100g"
+        }
+      }
+    ],
+    "tags": [
+      "combo offers",
+      "introductory-offer",
+      "orange",
+      "vitamin c",
+      "face wash",
+      "soap"
+    ]
+  },
+  {
+    "id": "ayu-artisan-soap-kit-3-plus-1",
+    "sku": "AYU-CMB-06",
+    "name": "Artisan Soap Kit (Pick Any 3 Soaps + 1 Soap Free!)",
+    "slug": "artisan-soap-kit-buy-3-get-1-free",
+    "category": "combo-offers",
+    "subcategory": "soap-kits",
+    "description": "Introductory Value Soap Bundle: Choose ANY 3 handcrafted 100g cold-process AYURRA soaps (Beetroot Glow, Papaya Glow, Multani Mitti, Turmeric Haldi, Rice Milk, Manjistha, Neem Tulsi, Aloe Vera, or Tan Removing) and receive a 4th full-size 100g soap bar completely FREE! Total value \u20b9596 \u2014 pay only \u20b9447.",
+    "supplier_cost": 290,
+    "selling_price": 447,
+    "custom_markup": 157,
+    "stock": 40,
+    "is_featured": true,
+    "is_bestseller": true,
+    "is_new": true,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-ask4-1",
+        "image_url": "/images/products/artisan-soap-kit-combo.jpg",
+        "alt_text": "AYURRA Artisan Soap Kit 3 Soaps + 1 Soap Free (4 x 100g)",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-ask-glow",
+        "title": "Glow Mix: Beetroot, Papaya, Rice Milk + Turmeric FREE",
+        "sku": "AYU-CMB-06-GLOW",
+        "stock": 40,
+        "attributes": {
+          "bundle": "4 x 100g Bars"
+        }
+      },
+      {
+        "id": "v-ask-detox",
+        "title": "Clear Skin Mix: Neem Tulsi, Manjistha, Multani + Aloe FREE",
+        "sku": "AYU-CMB-06-DETOX",
+        "stock": 40,
+        "attributes": {
+          "bundle": "4 x 100g Bars"
+        }
+      },
+      {
+        "id": "v-ask-detan",
+        "title": "Brightening Mix: Tan Removing, Papaya, Haldi + Rice Milk FREE",
+        "sku": "AYU-CMB-06-TAN",
+        "stock": 40,
+        "attributes": {
+          "bundle": "4 x 100g Bars"
+        }
+      },
+      {
+        "id": "v-ask-custom",
+        "title": "Custom Choice (Pick Any 3 + 1 Free \u2014 Share via WhatsApp/Note)",
+        "sku": "AYU-CMB-06-CUSTOM",
+        "stock": 40,
+        "attributes": {
+          "bundle": "4 x 100g Custom"
+        }
+      }
+    ],
+    "tags": [
+      "combo offers",
+      "introductory-offer",
+      "soap kit",
+      "buy 3 get 1 free",
+      "handmade soaps",
+      "best value"
+    ]
+  },
+  {
+    "id": "ayu-winter-moisturiser-body-lotion-combo",
+    "sku": "AYU-CMB-07",
+    "name": "Winter Moisturiser (100g) + Body Lotion (100ml) Combo",
+    "slug": "winter-moisturiser-body-lotion-combo",
+    "category": "combo-offers",
+    "subcategory": "winter-sets",
+    "description": "Introductory Offer Deep Winter Hydration Set: Combines AYURRA Winter Moisturiser cream (100g) with nourishing AYURRA Herbal Body Lotion (100ml) formulated with raw shea butter, cold-pressed almond oil, and rose hydrosol for head-to-toe moisture against dry winter weather.",
+    "supplier_cost": 330,
+    "selling_price": 500,
+    "custom_markup": 170,
+    "stock": 25,
+    "is_featured": true,
+    "is_bestseller": false,
+    "is_new": true,
+    "is_visible": true,
+    "images": [
+      {
+        "id": "img-wmbl-1",
+        "image_url": "/images/products/winter-moisturiser-body-lotion-combo.jpg",
+        "alt_text": "AYURRA Winter Moisturiser 100g + Body Lotion 100ml Combo",
+        "display_order": 1,
+        "is_primary": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "v-wmbl-set",
+        "title": "100g Moisturiser + 100ml Body Lotion",
+        "sku": "AYU-CMB-07-SET",
+        "stock": 25,
+        "attributes": {
+          "bundle": "100g + 100ml"
+        }
+      }
+    ],
+    "tags": [
+      "combo offers",
+      "introductory-offer",
+      "winter moisturiser",
+      "body lotion",
+      "winter care",
+      "creams"
     ]
   }
 ]

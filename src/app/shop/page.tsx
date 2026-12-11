@@ -103,7 +103,7 @@ function ShopContent() {
           Handcrafted Ayurvedic Formulary
         </h1>
         <p className="text-sm text-gray-600 mt-2 font-light">
-          Explore all 27 authentic remedies prepared with pure plant oils and zero synthetic preservatives.
+          Explore all 33 authentic remedies &amp; introductory combo sets prepared with pure plant oils and zero synthetic preservatives.
         </p>
       </div>
 

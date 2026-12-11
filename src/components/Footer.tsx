@@ -139,7 +139,7 @@ export default function Footer() {
               Remedies
             </h5>
             <ul className="space-y-2 text-xs font-sans text-gray-700">
-              <li><Link href="/shop" className="hover:text-[#8C6828] transition-colors">Shop All 27</Link></li>
+              <li><Link href="/shop" className="hover:text-[#8C6828] transition-colors">Shop All 33</Link></li>
               <li><Link href="/category/creams" className="hover:text-[#8C6828] transition-colors">Creams &amp; Moisturiser</Link></li>
               <li><Link href="/category/soaps" className="hover:text-[#8C6828] transition-colors">Handmade Soaps</Link></li>
               <li><Link href="/category/hair-care" className="hover:text-[#8C6828] transition-colors">Herbal Hair Care</Link></li>

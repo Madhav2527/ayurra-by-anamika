@@ -59,7 +59,7 @@ export default function AnnouncementBar() {
               href="/shop"
               className="underline underline-offset-4 hover:text-[#C5A059] transition-colors ml-2 hidden md:inline font-medium text-[11px]"
             >
-              Explore All 27 Remedies
+              Explore All 33 Remedies
             </Link>
           </>
         )}

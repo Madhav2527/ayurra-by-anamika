@@ -86,11 +86,13 @@ export const CATEGORIES_DATA = [
     id: "combo-offers",
     name: "Combo Offers",
     slug: "combo-offers",
-    description: "Curated day-to-night transformation rituals and gift bundles offering exceptional value and complementary artisan bars.",
+    description: "Introductory combo sets, curated day-to-night rituals, and Buy 3 Get 1 Free artisan soap bundles.",
     image_url: "/images/products/skin-repair-kit-combo.jpg",
     subcategories: [
-      { id: "skin-combos", name: "Day & Night Sets", slug: "skin-combos" },
-      { id: "festive-boxes", name: "Artisan Gift Bundles", slug: "festive-boxes" }
+      { id: "introductory-offers", name: "Introductory Duos (₹259)", slug: "introductory-offers" },
+      { id: "soap-kits", name: "Soap Kits (3 + 1 Free)", slug: "soap-kits" },
+      { id: "winter-sets", name: "Winter & Body Sets", slug: "winter-sets" },
+      { id: "skin-combos", name: "Day & Night Sets", slug: "skin-combos" }
     ],
   },
 ];
